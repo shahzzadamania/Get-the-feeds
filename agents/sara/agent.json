@@ -1,0 +1,27 @@
+{
+  "id": "sara",
+  "display_name": "Sara",
+  "hermes_profile": "~/.hermes/profiles/sara",
+  "portraits": "public/agents/sara-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "Writes hooks, scripts and captions from the winning formats",
+  "screens": [
+    "S4",
+    "S6"
+  ],
+  "skills": [
+    "grounded-citations",
+    "humanizer",
+    "seo-content-writer",
+    "shortform-hooks"
+  ],
+  "connections": [],
+  "env_var_names": [],
+  "gaps": [
+    "Equipped on 2026-12-12 with shortform-hooks (copied from Maher; a single file with no dependencies). Hermes lists it; not run for this app.",
+    "Her other skills are long-form and SEO writing."
+  ],
+  "fixtures_produced": [
+    "04-scripts.json"
+  ],
+  "status": "equipped for short-form hooks; not run end to end for this app"
+}

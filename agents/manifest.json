@@ -1,0 +1,14 @@
+{
+  "agents": [
+    "nora",
+    "maher",
+    "sara",
+    "adam",
+    "ronnie",
+    "aladdin"
+  ],
+  "excluded": [
+    "rishi (replaced by maher)"
+  ],
+  "note": "Sanitised snapshot of the Hermes profiles. Secrets, tokens, sessions, memories, logs and caches are not included."
+}

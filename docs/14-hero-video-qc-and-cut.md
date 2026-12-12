@@ -71,3 +71,25 @@ Same 26.96 s picture as v1, with on-screen supers added. Filter graph: `hero-vid
 - The shot 2 subline crosses Ronnie's hair, and Adam's shoes pass behind the tracker in shot 4.
 - Supers are positioned for the 1080 square, not checked at the hero card's real size (about 564 px), where the 30 px sublines will be about 16 px.
 - No contrast or accessibility check. No captions file. The video is silent, so the supers carry all the meaning.
+
+---
+
+## v3: intro scene (`hero-video/hero_cut_v3_intro.mp4`) - 12 Dec 2026
+
+**Why:** the cut opened straight on "Stop guessing what to post" with no explanation of the concept or the team. v3 adds a title scene before it.
+
+**What it is:** a 3.17 s scene on the dark Natashh canvas with the gold and purple glows. "NATASHH · YOUR AI TEAM", then "Meet your AI team.", then "Four agents turn what works into a week of videos you approve." The four agents appear one by one with a name and a role line:
+Nora - Finds what works · Maher - Directs the video · Sara - Writes the hooks · Adam - Ranks the ideas.
+It cross-fades (0.4 s) into the existing v2 cut, whose "Stop guessing what to post" opening and Find / Understand / Create / Ship acts are unchanged.
+
+**Spec:** silent, 1:1, 1080 x 1080, 24 fps, h264, **29.71 s** (under the 30 s limit; v2 was 26.96 s), 12 MB. Built with no Kling credits: the scene is drawn from the idle agent portraits (`public/agents/`), so **no Higgsfield credits were spent**. Frames are rendered with Pillow and joined to v2 with ffmpeg `xfade`; reference script and background in `hero-video/intro-scene/`.
+
+**Checked by eye:** eight sampled frames across the intro and the cross-fade, plus the final frame shrunk to the hero card's real size (564 px). At that size the names and roles are readable (roughly 20 px and 14 px).
+
+**Known flaws and open choices:**
+- **Short hold.** All four agents are on screen for only about one second before the cross-fade starts. The text is brief, but a first-time viewer may not finish it. Longer needs time cut from elsewhere because the 30 s limit leaves about 0.3 s spare.
+- **Two openings in a row.** "Meet your AI team" is followed by "Stop guessing what to post". They do different jobs (concept, then problem) but you may prefer to drop one.
+- **Role lines are short labels,** not job descriptions. "Finds what works" for Nora assumes she runs the Oriane search; her profile only got that skill and connection on 12 Dec and it has not been run.
+- **Fonts are Arial Bold stand-ins,** as in v2, not Space Grotesk and Instrument Sans.
+- The agents stand still; only fades and a short rise animate them. No lip movement or camera move.
+- Not checked for contrast or accessibility. Still no captions file or loop blend.

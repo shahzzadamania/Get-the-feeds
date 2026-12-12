@@ -1,0 +1,21 @@
+{
+  "id": "aladdin",
+  "display_name": "Aladdin",
+  "hermes_profile": "~/.hermes/profiles/aladdin",
+  "portraits": "public/agents/aladdin-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "One line in the pitch only; appears in the hero video",
+  "screens": [
+    "hero video"
+  ],
+  "skills": [
+    "blocked-page-recovery",
+    "conversion-site-builder"
+  ],
+  "connections": [],
+  "env_var_names": [],
+  "gaps": [
+    "Not part of the core demo flow."
+  ],
+  "fixtures_produced": [],
+  "status": "definition copied from Hermes; not run end to end for this app"
+}

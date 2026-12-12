@@ -1,0 +1,41 @@
+{
+  "id": "nora",
+  "display_name": "Nora",
+  "hermes_profile": "~/.hermes/profiles/nora",
+  "portraits": "public/agents/nora-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "Finds what is winning on Instagram and TikTok (Oriane searches) and writes the weekly brief",
+  "screens": [
+    "S1",
+    "S2",
+    "S3",
+    "S6",
+    "S7"
+  ],
+  "skills": [
+    "growth-strategy-orchestrator",
+    "oriane-pattern-research"
+  ],
+  "connections": [
+    {
+      "name": "oriane",
+      "kind": "MCP over HTTP",
+      "auth": "Bearer token from MCP_ORIANE_API_KEY",
+      "in_hermes_config": true,
+      "tested_by_me": false,
+      "added": "2026-12-12"
+    }
+  ],
+  "env_var_names": [
+    "MCP_ORIANE_API_KEY"
+  ],
+  "gaps": [
+    "Equipped on 2026-12-12: Oriane skill, Oriane MCP entry and the key (copied from Maher's profile). Hermes lists the skill; the Oriane connection itself was NOT called or tested.",
+    "Her older skill (growth-strategy-orchestrator) plans work across agents; it is unchanged."
+  ],
+  "fixtures_produced": [
+    "01-oriane-queries.json (shared with Maher)",
+    "03-formats.json",
+    "11-weekly-plan.json"
+  ],
+  "status": "equipped for the Oriane search step; not run end to end for this app"
+}
