@@ -132,16 +132,30 @@ test("CSV sanitises spreadsheet formulas and preserves line breaks inside quoted
   assert.equal(csvCell("a\nb"), '"a\nb"');
 });
 
-test("PDF embeds a Unicode font for Arabic and accented hooks; CSV keeps the same text", async () => {
-  const items = [
-    {
-      ...fixtures.ranking.output.ideas[0],
-      hook: "فطور رائع · Café déjà vu — approved",
-      clipApproved: false,
-    },
-  ];
-  const bytes = await makePdf(items, await pdfFont);
-  const pdf = await PDFDocument.load(bytes);
-  assert.equal(pdf.getPageCount(), 1);
-  assert.ok(makeCsv(items).includes(items[0].hook));
+test("PDF retains Arabic and accented phrases in either base direction; CSV keeps exact hooks", async () => {
+  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  for (const hook of ["فطور رائع · Café déjà vu", "Café déjà vu · فطور رائع"]) {
+    const items = [
+      {
+        ...fixtures.ranking.output.ideas[0],
+        hook,
+        clipApproved: false,
+      },
+    ];
+    const bytes = await makePdf(items, await pdfFont);
+    const pdf = await PDFDocument.load(bytes);
+    assert.equal(pdf.getPageCount(), 1);
+    assert.ok(makeCsv(items).includes(items[0].hook));
+    const parsed = await getDocument({
+      data: bytes.slice(),
+      useSystemFonts: true,
+    }).promise;
+    const content = await (await parsed.getPage(1)).getTextContent();
+    const text = content.items
+      .map((item) => ("str" in item ? item.str : ""))
+      .join(" ");
+    assert.ok(text.includes("فطور رائع"), text);
+    assert.ok(text.includes("Café déjà vu"), text);
+    await parsed.destroy();
+  }
 });

@@ -1,4 +1,5 @@
 import type { Idea } from "./fixtures";
+import { pdfTextRuns } from "./pdf-text";
 export type ExportItem = Idea & { clipApproved: boolean };
 // Quote every cell and neutralise spreadsheet formulas, including after whitespace.
 export function csvCell(value: string) {
@@ -37,7 +38,11 @@ export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
       );
     fontBytes = new Uint8Array(await response.arrayBuffer());
   }
-  const font = await doc.embedFont(fontBytes, { subset: true });
+  // Keep precomposed Arabic glyphs: pdf-lib cannot position fontkit's separate dot marks.
+  const font = await doc.embedFont(fontBytes, {
+    subset: true,
+    features: { ccmp: false },
+  });
   let page = doc.addPage([595, 842]);
   let y = 790;
   // Embed the local OFL font: Latin accents and Arabic shaping are retained,
@@ -48,7 +53,10 @@ export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
       page = doc.addPage([595, 842]);
       y = 790;
     }
-    page.drawText(clean(s), { x: 48, y, size, font });
+    for (const run of pdfTextRuns(clean(s), (text) =>
+      font.widthOfTextAtSize(text, size),
+    ))
+      page.drawText(run.text, { x: 48 + run.x, y, size, font });
     y -= size + 10;
   };
   line("Your approved week", 24);
@@ -60,7 +68,12 @@ export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
     const words = clean(item.hook).split(/\s+/);
     let text = "";
     for (const word of words) {
-      if (font.widthOfTextAtSize(text + word, 12) > 490) {
+      if (
+        pdfTextRuns(text + word, (s) => font.widthOfTextAtSize(s, 12)).reduce(
+          (total, run) => total + font.widthOfTextAtSize(run.text, 12),
+          0,
+        ) > 490
+      ) {
         line(text);
         text = "";
       }
