@@ -1,0 +1,50 @@
+{
+  "step": 4,
+  "agent": "sara",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "03-formats.json"
+  ],
+  "output": {
+    "formats": [
+      {
+        "formatId": "reveal",
+        "hooks": [
+          {
+            "id": "a",
+            "label": "HOOK A",
+            "text": "Watch this dish go from pan to plate in 10 seconds.",
+            "script": "0–2s close-up of the pan. 2–8s the plating, no talking. 8–10s the finished dish lands on the table. Text on screen: the dish name.",
+            "caption": "[Caption pending capture]",
+            "basedOn": [
+              "sample-1"
+            ]
+          },
+          {
+            "id": "b",
+            "label": "HOOK B",
+            "text": "The one thing we do before every breakfast rush.",
+            "script": "0–2s the café door opening at 7am. 2–9s the team's last checks. 9–12s the first plate out. One line of voice-over.",
+            "caption": "[Caption pending capture]",
+            "basedOn": [
+              "sample-2"
+            ]
+          },
+          {
+            "id": "c",
+            "label": "HOOK C",
+            "text": "Would you order this at 8am?",
+            "script": "0–2s the question on screen over a close-up. 2–10s the dish from three angles. 10–12s the menu price and the place name.",
+            "caption": "[Caption pending capture]",
+            "basedOn": [
+              "sample-3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

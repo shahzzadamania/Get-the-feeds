@@ -21,14 +21,32 @@ const headClip: Record<AgentName, string> = {
   Adam: "inset-[-53.57%_0_0_0] rounded-bl-lg rounded-br-lg",
 };
 
-export function AgentAvatar({ agent, className = "" }: { agent: AgentName; className?: string }) {
+export function AgentAvatar({
+  agent,
+  className = "",
+}: {
+  agent: AgentName;
+  className?: string;
+}) {
   return (
     <div className={`relative size-[56px] shrink-0 ${className}`} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/landing/avatar-circle.svg" alt="" width={56} height={56} className="absolute block inset-0 max-w-none size-full" />
+      <img
+        src="/landing/avatar-circle.svg"
+        alt=""
+        width={56}
+        height={56}
+        className="absolute block inset-0 max-w-none size-full"
+      />
       <div className={`absolute overflow-clip ${headClip[agent]}`}>
         <div className="absolute inset-[-6.4%_-67.86%_-168.6%_-67.86%] overflow-clip">
-          <Image src={portrait[agent]} alt="" fill sizes="140px" className="max-w-none object-cover pointer-events-none" />
+          <Image
+            src={portrait[agent]}
+            alt=""
+            fill
+            sizes="140px"
+            className="max-w-none object-cover pointer-events-none"
+          />
         </div>
       </div>
     </div>

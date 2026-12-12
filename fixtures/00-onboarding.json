@@ -1,0 +1,18 @@
+{
+  "step": 0,
+  "agent": "user",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [],
+  "output": {
+    "sector": "Restaurant or café",
+    "city": "Dubai",
+    "description": "A family-run café in Jumeirah known for its all-day breakfast.",
+    "channels": [
+      "Instagram",
+      "TikTok"
+    ]
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

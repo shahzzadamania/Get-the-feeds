@@ -40,6 +40,12 @@ export function ButtonLink({
 }
 
 /** Non-interactive look-alike, for illustrations such as the approval card preview. */
-export function ButtonPreview({ children, variant = "primary" }: { children: ReactNode; variant?: ButtonVariant }) {
+export function ButtonPreview({
+  children,
+  variant = "primary",
+}: {
+  children: ReactNode;
+  variant?: ButtonVariant;
+}) {
   return <span className={`${base} ${variants[variant]}`}>{children}</span>;
 }

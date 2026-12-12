@@ -1,12 +1,12 @@
-import { FinalCta } from "@/components/landing/FinalCta";
-import { Footer } from "@/components/landing/Footer";
-import { Glows } from "@/components/landing/Glows";
-import { Hero } from "@/components/landing/Hero";
-import { HowItWorks } from "@/components/landing/HowItWorks";
-import { Nav } from "@/components/landing/Nav";
-import { Proof } from "@/components/landing/Proof";
-import { Team } from "@/components/landing/Team";
-import { YouApprove } from "@/components/landing/YouApprove";
+import { FinalCta } from "@landing/components/landing/FinalCta";
+import { Footer } from "@landing/components/landing/Footer";
+import { Glows } from "@landing/components/landing/Glows";
+import { Hero } from "@landing/components/landing/Hero";
+import { HowItWorks } from "@landing/components/landing/HowItWorks";
+import { Nav } from "@landing/components/landing/Nav";
+import { Proof } from "@landing/components/landing/Proof";
+import { Team } from "@landing/components/landing/Team";
+import { YouApprove } from "@landing/components/landing/YouApprove";
 
 /**
  * Marketing landing page = the app's home route ("/"). Built from Figma frame 13651:7734

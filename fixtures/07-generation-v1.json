@@ -1,0 +1,18 @@
+{
+  "step": 7,
+  "agent": "maher",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "06-kling-handoff.json"
+  ],
+  "output": {
+    "prompt": "Overhead shot of a plated café breakfast dish. A spoon pours warm sauce over the plate. Steam rises slowly and stays visible for the whole shot. Static camera, soft window light from the left, shallow depth of field. No text, no people, no logos. 9:16 vertical, 15 seconds.",
+    "creditsEstimated": "[N]",
+    "creditsActual": "[N]",
+    "clip": null,
+    "poster": "/design/f62de3013c227fd0.png"
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

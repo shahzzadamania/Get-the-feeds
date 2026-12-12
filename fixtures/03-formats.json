@@ -1,0 +1,71 @@
+{
+  "step": 3,
+  "agent": "nora",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "02-pattern-report.json"
+  ],
+  "output": {
+    "formats": [
+      {
+        "id": "reveal",
+        "name": "Dish reveal in one shot",
+        "why": "One clean shot, with the dish in frame in the first second and the text added in editing. Short and easy to repeat.",
+        "confidence": "High",
+        "metricX": "[N]",
+        "videoIds": [
+          "sample-1",
+          "sample-2",
+          "sample-3",
+          "sample-4",
+          "sample-5"
+        ]
+      },
+      {
+        "id": "counter",
+        "name": "Behind the counter",
+        "why": "Close-up hands and steam with no talking. People watch to the end because the payoff is the finished plate.",
+        "confidence": "High",
+        "metricX": "[N]",
+        "videoIds": [
+          "sample-1",
+          "sample-2",
+          "sample-3",
+          "sample-4",
+          "sample-5"
+        ]
+      },
+      {
+        "id": "pov",
+        "name": "Order with me (POV)",
+        "why": "Shot from the guest’s eye line with a short voice-over. It hooks with a question in the first 2 seconds.",
+        "confidence": "Medium",
+        "metricX": "[N]",
+        "videoIds": [
+          "sample-1",
+          "sample-2",
+          "sample-3",
+          "sample-4",
+          "sample-5"
+        ]
+      },
+      {
+        "id": "walk",
+        "name": "Café walk-through",
+        "why": "A slow walk from the door to the table. It works best with the place name on screen.",
+        "confidence": "Low",
+        "metricX": "[N]",
+        "videoIds": [
+          "sample-1",
+          "sample-2",
+          "sample-3",
+          "sample-4",
+          "sample-5"
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

@@ -1,0 +1,114 @@
+{
+  "step": 10,
+  "agent": "adam",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "09-generation-v2.json"
+  ],
+  "output": {
+    "ideas": [
+      {
+        "id": "mon",
+        "day": "Mon",
+        "time": "08:00",
+        "format": "Reel",
+        "hook": "The 15-second breakfast reveal",
+        "why": "Reveal shots beat static plates by [N]x in [N] winning videos.",
+        "confidence": "High",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      },
+      {
+        "id": "tue",
+        "day": "Tue",
+        "time": "12:30",
+        "format": "TikTok",
+        "hook": "What the barista sees at 7am",
+        "why": "Behind-the-counter clips earned [N]x views against followers.",
+        "confidence": "Medium",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      },
+      {
+        "id": "wed",
+        "day": "Wed",
+        "time": "08:00",
+        "format": "Reel",
+        "hook": "Three ways to order the same breakfast",
+        "why": "Ordering formats kept viewers past [N] seconds in [N] videos.",
+        "confidence": "Medium",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      },
+      {
+        "id": "thu",
+        "day": "Thu",
+        "time": "18:00",
+        "format": "Shorts",
+        "hook": "Plating in ten seconds",
+        "why": "Fast plating held [N]% of viewers to the end.",
+        "confidence": "High",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      },
+      {
+        "id": "fri",
+        "day": "Fri",
+        "time": "09:00",
+        "format": "Reel",
+        "hook": "The dish regulars order without looking",
+        "why": "Regulars-pick hooks matched [N] top posts from Dubai cafés.",
+        "confidence": "Low",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      },
+      {
+        "id": "sat",
+        "day": "Sat",
+        "time": "10:00",
+        "format": "TikTok",
+        "hook": "Brunch table set-up, sped up",
+        "why": "Set-up timelapses drew [N]x views against followers.",
+        "confidence": "Medium",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      },
+      {
+        "id": "sun",
+        "day": "Sun",
+        "time": "17:00",
+        "format": "Reel",
+        "hook": "The last slice of the week",
+        "why": "Closing-moment posts earned [N] saves per [N] views.",
+        "confidence": "Low",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "shotCount": "[N]",
+        "durationS": "[N]"
+      }
+    ],
+    "replacementIdeas": []
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

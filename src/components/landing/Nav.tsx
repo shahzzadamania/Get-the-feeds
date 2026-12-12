@@ -1,5 +1,5 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Logo } from "@/components/ui/Logo";
+import { ButtonLink } from "@landing/components/ui/Button";
+import { Logo } from "@landing/components/ui/Logo";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
@@ -13,7 +13,11 @@ export function Nav() {
       <Logo />
       <nav aria-label="Sections" className="hidden gap-8 md:flex">
         {links.map((l) => (
-          <a key={l.href} href={l.href} className="text-[15px] leading-5 font-medium whitespace-nowrap text-fg-secondary hover:text-fg">
+          <a
+            key={l.href}
+            href={l.href}
+            className="text-[15px] leading-5 font-medium whitespace-nowrap text-fg-secondary hover:text-fg"
+          >
             {l.label}
           </a>
         ))}
