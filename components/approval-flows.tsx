@@ -54,7 +54,8 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
     setVariant("default");
   };
   useEffect(() => {
-    if (variant !== "saving") return;
+    // A forced loading frame is a preview, not the user's Save action.
+    if (variant !== "saving" || (forced && initial === 'saving')) return;
     const t = setTimeout(() => {
       setRun((s) => ({
         ...s,
@@ -64,7 +65,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
       navigate("week");
     }, 900);
     return () => clearTimeout(t);
-  }, [variant, choices, navigate, setRun]);
+  }, [variant, choices, navigate, setRun, forced, initial]);
   useEffect(() => {
     if (!swapping) return;
     const t = setTimeout(() => {
