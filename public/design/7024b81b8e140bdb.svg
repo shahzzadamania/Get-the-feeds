@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="344" height="12" viewBox="0 0 344 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Track">
+<path d="M0 6C0 4.34315 1.34315 3 3 3H341C342.657 3 344 4.34315 344 6V6C344 7.65685 342.657 9 341 9H3C1.34315 9 0 7.65685 0 6V6Z" fill="#201F1C"/>
+<circle id="Note marker" cx="79.12" cy="6" r="6" fill="#DDBB5C"/>
+<circle id="Note marker_2" cx="165.12" cy="6" r="6" fill="#DDBB5C"/>
+<circle id="Note marker_3" cx="251.12" cy="6" r="6" fill="#DDBB5C"/>
+</g>
+</svg>

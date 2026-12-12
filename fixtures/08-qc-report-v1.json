@@ -1,0 +1,65 @@
+{
+  "step": 8,
+  "agent": "maher",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "07-generation-v1.json"
+  ],
+  "output": {
+    "scores": [
+      {
+        "label": "Matches the shot list",
+        "value": 8
+      },
+      {
+        "label": "Framing and safe zones",
+        "value": 7
+      },
+      {
+        "label": "Camera movement",
+        "value": 6
+      },
+      {
+        "label": "Light and colour",
+        "value": 8
+      },
+      {
+        "label": "Same dish across frames",
+        "value": 7
+      },
+      {
+        "label": "AI artefacts (steam, hands)",
+        "value": 4
+      },
+      {
+        "label": "Hook in the first 3 seconds",
+        "value": 8
+      }
+    ],
+    "notes": [
+      {
+        "t0": 3.4,
+        "t1": 4.1,
+        "kind": "Problem",
+        "text": "The steam disappears between frames, so the dish looks flat."
+      },
+      {
+        "t0": 7.2,
+        "t1": 7.9,
+        "kind": "Problem",
+        "text": "The spoon changes shape as it moves."
+      },
+      {
+        "t0": 11,
+        "t1": 11,
+        "kind": "Minor",
+        "text": "The plate edge is close to the bottom caption area."
+      }
+    ],
+    "verdict": "regenerate",
+    "reason": "The steam is the main fault and a new prompt should fix it. Maher would change the prompt, not the shot list."
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

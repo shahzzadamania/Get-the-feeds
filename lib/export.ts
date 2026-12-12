@@ -1,0 +1,75 @@
+import type { Idea } from "./fixtures";
+export type ExportItem = Idea & { clipApproved: boolean };
+// Quote every cell and neutralise spreadsheet formulas, including after whitespace.
+export function csvCell(value: string) {
+  const safe = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
+  return '"' + safe.replaceAll('"', '""') + '"';
+}
+export function makeCsv(items: ExportItem[]) {
+  return (
+    "\ufeff" +
+    [
+      ["Day", "Time", "Format", "Hook", "Clip", "Posting status"],
+      ...items.map((i) => [
+        i.day,
+        i.time,
+        i.format,
+        i.hook,
+        i.clipApproved ? "Approved" : "No clip yet",
+        "Nothing was posted",
+      ]),
+    ]
+      .map((row) => row.map(csvCell).join(","))
+      .join("\r\n")
+  );
+}
+export async function makePdf(items: ExportItem[]) {
+  const { PDFDocument, StandardFonts } = await import("pdf-lib");
+  const doc = await PDFDocument.create();
+  doc.setTitle("Approved week — Nothing was posted");
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  let page = doc.addPage([595, 842]);
+  let y = 790;
+  const clean = (s: string) =>
+    s
+      .normalize("NFKD")
+      .replace(/[–—]/g, "-")
+      .replace(/[’‘]/g, "'")
+      .replace(/[^\x20-\x7e]/g, "");
+  const line = (s: string, size = 12) => {
+    if (y < 60) {
+      page = doc.addPage([595, 842]);
+      y = 790;
+    }
+    page.drawText(clean(s), { x: 48, y, size, font });
+    y -= size + 10;
+  };
+  line("Your approved week", 24);
+  line("Nothing was posted. You decide when and where each idea goes live.");
+  line("Example content — not a captured agent run.", 10);
+  y -= 16;
+  for (const item of items) {
+    line(`${item.day} ${item.time} - ${item.format}`, 16);
+    const words = clean(item.hook).split(/\s+/);
+    let text = "";
+    for (const word of words) {
+      if (font.widthOfTextAtSize(text + word, 12) > 490) {
+        line(text);
+        text = "";
+      }
+      text += word + " ";
+    }
+    if (text) line(text);
+    line(item.clipApproved ? "Clip approved" : "No clip yet", 10);
+    y -= 16;
+  }
+  return doc.save();
+}
+export function downloadFile(bytes: BlobPart, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([bytes], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

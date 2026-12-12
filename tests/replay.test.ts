@@ -1,0 +1,118 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { PDFDocument } from "pdf-lib";
+import {
+  fixtures,
+  loadFixture,
+  onboardingSchema,
+  metricText,
+} from "../lib/fixtures";
+import { canGenerate, creditLedger } from "../lib/credits";
+import {
+  initialRun,
+  restoreRun,
+  scenarioChoices,
+  validateOnboarding,
+} from "../lib/demo-state";
+import { makeCsv, makePdf, csvCell } from "../lib/export";
+import { screens, validVariant } from "../lib/config";
+
+test("all saved fixtures satisfy the envelope; example metrics never appear as real counts", () => {
+  assert.equal(Object.keys(fixtures).length, 12);
+  for (const fixture of Object.values(fixtures)) {
+    assert.equal(fixture.status, "example");
+    assert.equal(fixture.produced_at, null);
+  }
+  assert.equal(metricText(45000, "example"), "[N]");
+  assert.equal(metricText(45000, "final"), "45000");
+  assert.throws(() =>
+    loadFixture(onboardingSchema, { ...fixtures.onboarding, status: "live" }),
+  );
+});
+test("credit checks block the cap, excess estimates and invalid values", () => {
+  assert.equal(creditLedger.cap, 700);
+  assert.equal(canGenerate(699), true);
+  assert.equal(canGenerate(700), false);
+  assert.equal(canGenerate(701), false);
+  assert.equal(canGenerate(650, 50), true);
+  assert.equal(canGenerate(650, 51), false);
+  assert.equal(canGenerate(-1), false);
+  assert.equal(canGenerate(NaN), false);
+});
+test("run persistence retains decisions and edits; corrupt or old storage falls back safely", () => {
+  const run = initialRun();
+  run.step = 4;
+  run.choices.mon = {
+    decision: "approved",
+    hook: "My edited hook",
+    clipApproved: false,
+  };
+  assert.deepEqual(restoreRun(JSON.stringify(run)), run);
+  assert.equal(restoreRun("{broken").step, 0);
+  assert.equal(restoreRun(JSON.stringify({ ...run, version: 0 })).step, 0);
+  assert.equal(restoreRun(JSON.stringify({ ...run, step: 99 })).step, 0);
+});
+test("onboarding requires city, description and at least one channel", () => {
+  const input = {
+    sector: "Restaurant or café",
+    city: " ",
+    description: " ",
+    channels: [],
+  };
+  assert.ok(Object.values(validateOnboarding(input)).every(Boolean));
+  assert.ok(
+    Object.values(validateOnboarding(fixtures.onboarding.output)).every(
+      (v) => !v,
+    ),
+  );
+});
+test("all 57 designed frames are addressable and unknown variants cannot force invalid state", () => {
+  assert.equal(
+    Object.values(screens).reduce((n, s) => n + s.states.length, 0),
+    57,
+  );
+  for (const [screen, config] of Object.entries(screens))
+    for (const state of config.states)
+      assert.equal(validVariant(screen as keyof typeof screens, state), state);
+  assert.equal(validVariant("approve", "not-real"), null);
+});
+test("approval scenarios retain pending items and never silently approve them", () => {
+  const choices = scenarioChoices("partly-decided");
+  assert.equal(
+    Object.values(choices).filter((c) => c.decision === "approved").length,
+    3,
+  );
+  assert.equal(
+    Object.values(choices).filter((c) => c.decision === "pending").length,
+    3,
+  );
+  assert.equal(choices.wed.decision, "skipped");
+  assert.ok(
+    Object.values(scenarioChoices("all-skipped")).every(
+      (c) => c.decision === "skipped",
+    ),
+  );
+});
+test("exports include only the supplied approved week, edited hooks and posting disclaimer", async () => {
+  const items = [
+    {
+      ...fixtures.ranking.output.ideas[0],
+      hook: 'Edited, "approved" hook',
+      clipApproved: true,
+    },
+  ];
+  const csv = makeCsv(items);
+  assert.match(csv, /Edited, ""approved"" hook/);
+  assert.match(csv, /Nothing was posted/);
+  assert.ok(!csv.includes(fixtures.ranking.output.ideas[1].hook));
+  const bytes = await makePdf(items);
+  assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), "%PDF-");
+  const pdf = await PDFDocument.load(bytes);
+  assert.equal(pdf.getPageCount(), 1);
+  assert.match(pdf.getTitle() ?? "", /Nothing was posted/);
+});
+test("CSV sanitises spreadsheet formulas and preserves line breaks inside quoted fields", () => {
+  assert.equal(csvCell("=1+2"), '"\'=1+2"');
+  assert.equal(csvCell("  @SUM(A1)"), '"\'  @SUM(A1)"');
+  assert.equal(csvCell("a\nb"), '"a\nb"');
+});

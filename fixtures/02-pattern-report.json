@@ -1,0 +1,25 @@
+{
+  "step": 2,
+  "agent": "maher",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "01-oriane-queries.json"
+  ],
+  "output": {
+    "hookTypes": [
+      "Dish in the first second",
+      "Question in the first 2 seconds"
+    ],
+    "avgShotLengthS": "[N]",
+    "pacing": "Short, steady shots",
+    "framing": "Keep the dish clear of the caption area.",
+    "textOverlays": "Text is added in the edit, not generated in the clip.",
+    "audio": "Room tone and cooking sounds",
+    "lengthS": "[N]",
+    "cta": "Place name added in the edit",
+    "confidence": "Medium"
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

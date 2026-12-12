@@ -1,0 +1,94 @@
+{
+  "step": 5,
+  "agent": "maher",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "04-scripts.json"
+  ],
+  "output": {
+    "shots": [
+      {
+        "n": 1,
+        "timeS": "0.0–1.5s",
+        "shot": "Close-up, 50mm",
+        "movement": "Static",
+        "happens": "The pan on the flame, steam rising",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "risky": false
+      },
+      {
+        "n": 2,
+        "timeS": "1.5–4.0s",
+        "shot": "Medium, 35mm",
+        "movement": "Slow push-in",
+        "happens": "Hands plate the dish",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "risky": false
+      },
+      {
+        "n": 3,
+        "timeS": "4.0–7.0s",
+        "shot": "Overhead",
+        "movement": "Static",
+        "happens": "Sauce is spooned on, no talking",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "risky": true
+      },
+      {
+        "n": 4,
+        "timeS": "7.0–10.0s",
+        "shot": "Side angle, 50mm",
+        "movement": "Slow orbit",
+        "happens": "The dish lands on the table",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "risky": false
+      },
+      {
+        "n": 5,
+        "timeS": "10.0–12.0s",
+        "shot": "Close-up, 85mm",
+        "movement": "Rack focus",
+        "happens": "First fork lifts a bite",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "risky": false
+      },
+      {
+        "n": 6,
+        "timeS": "12.0–15.0s",
+        "shot": "Wide, 24mm",
+        "movement": "Static",
+        "happens": "The café behind, place name added in the edit",
+        "sourceIds": [
+          "sample-1"
+        ],
+        "risky": false
+      }
+    ],
+    "visual": {
+      "light": "Soft window light from the left, with a small warm fill. No harsh shadows on the dish.",
+      "lenses": "35, 50 and 85mm. Slow, steady moves only. Handheld stays out, because generated handheld often looks wobbly.",
+      "look": "Warm, natural colour.",
+      "sound": "Room tone and cooking sounds, with a single music bed under the last 5 seconds.",
+      "onScreenText": "Added in the edit. One line at the top, clear of the caption area at the bottom.",
+      "palette": [
+        "[HEX]",
+        "[HEX]",
+        "[HEX]",
+        "[HEX]"
+      ]
+    }
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

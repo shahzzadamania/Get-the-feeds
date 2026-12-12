@@ -1,0 +1,873 @@
+"use client";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import type { Screen } from "@/lib/config";
+import { steps } from "@/lib/config";
+import {
+  fixtures,
+  metricText,
+  videos,
+  type Onboarding,
+  type Video,
+} from "@/lib/fixtures";
+import { initialRun, validateOnboarding } from "@/lib/demo-state";
+import { useRun } from "./run-provider";
+import {
+  AgentList,
+  AgentState,
+  Avatar,
+  Banner,
+  Button,
+  Chip,
+  Dialog,
+  Panel,
+  Skeleton,
+  Title,
+} from "./ui";
+export type FlowProps = {
+  initial: string;
+  forced: boolean;
+  speed: number;
+  navigate: (screen: Screen) => void;
+  onVariant?: (variant: string) => void;
+};
+
+const bubbles: Record<string, string> = {
+  "first-visit":
+    "Hi! Tell me about your place. I have a great memory and a lot of notebooks.",
+  default:
+    "That looks great. Press start whenever you are ready. I will be right here.",
+  error:
+    "I need a city and a channel. I am good, but I cannot scout the whole planet.",
+  "all-fields-need-attention":
+    "Three small blanks, zero big problems. You have got this.",
+  "other-sector-selected":
+    "Clinics are on my list. For this preview it is cafés only. Deep breath.",
+  submitting: "Sharpening my pencils and starting the search.",
+  "could-not-start":
+    "Well, that was not in the plan. Your answers are safe. Try again?",
+  starting: "We are off! Thumbs up from me.",
+};
+export function StartFlow({ initial, forced, navigate }: FlowProps) {
+  const { run, setRun } = useRun();
+  const [variant, setVariant] = useState(initial);
+  const [form, setForm] = useState<Onboarding>(() =>
+    !forced
+      ? run.onboarding
+      : initial === "first-visit" || initial === "all-fields-need-attention"
+        ? {
+            sector: "Restaurant or café",
+            city: "",
+            description: "",
+            channels: [],
+          }
+        : initial === "error"
+          ? { ...fixtures.onboarding.output, city: "", channels: [] }
+          : initial === "other-sector-selected"
+            ? { ...fixtures.onboarding.output, sector: "Clinic or salon" }
+            : fixtures.onboarding.output,
+  );
+  const [errors, setErrors] = useState(() =>
+    ["error", "all-fields-need-attention"].includes(initial)
+      ? validateOnboarding(
+          initial === "error"
+            ? { ...fixtures.onboarding.output, city: "", channels: [] }
+            : { sector: "", city: "", description: "", channels: [] },
+        )
+      : { city: "", description: "", channels: "" },
+  );
+  const change = (update: Partial<Onboarding>) => {
+    const next = { ...form, ...update };
+    setForm(next);
+    setRun((s) => ({ ...s, onboarding: next }));
+    if (update.sector)
+      setVariant(
+        update.sector === "Restaurant or café"
+          ? "default"
+          : "other-sector-selected",
+      );
+  };
+  const submit = () => {
+    const found = validateOnboarding(form);
+    setErrors(found);
+    if (Object.values(found).some(Boolean)) {
+      setVariant(
+        !form.description.trim() ? "all-fields-need-attention" : "error",
+      );
+      return;
+    }
+    setRun((s) => ({ ...s, onboarding: form, step: 0, running: true }));
+    setVariant("submitting");
+  };
+  useEffect(() => {
+    if (variant === "submitting") {
+      const t = setTimeout(() => setVariant("starting"), 600);
+      return () => clearTimeout(t);
+    }
+    if (variant === "starting") {
+      const t = setTimeout(() => navigate("run"), 1100);
+      return () => clearTimeout(t);
+    }
+  }, [variant, navigate]);
+  const unsupported = form.sector !== "Restaurant or café";
+  const busy = ["submitting", "starting"].includes(variant);
+  return (
+    <main className="app-content start-layout">
+      <div>
+        <Title
+          title={
+            variant === "starting"
+              ? "Your agents are starting"
+              : "Tell us about your place"
+          }
+        >
+          <p>
+            {variant === "starting"
+              ? "Here is what they know so far. This takes a few seconds."
+              : "Your agents use this to find what is working for places like yours."}
+          </p>
+        </Title>
+        {variant === "could-not-start" && (
+          <Banner title="We could not start your agents" error>
+            <p>
+              Nothing was lost. Your answers are saved. Try again in a moment.
+            </p>
+            <Button onClick={submit}>Try again</Button>
+          </Banner>
+        )}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit();
+          }}
+          noValidate
+        >
+          <Panel>
+            <fieldset disabled={busy}>
+              <legend>What kind of place is it?</legend>
+              <div className="select-chips">
+                {[
+                  "Restaurant or café",
+                  "Clinic or salon",
+                  "Gym or wellness",
+                  "Car garage",
+                ].map((sector) => (
+                  <button
+                    type="button"
+                    key={sector}
+                    aria-pressed={form.sector === sector}
+                    className={`choice ${form.sector === sector ? "selected" : ""}`}
+                    onClick={() => change({ sector })}
+                  >
+                    {sector}
+                  </button>
+                ))}
+              </div>
+              <p className="helper">
+                {unsupported
+                  ? "This preview covers restaurants and cafés only. Choose Restaurant or café to start."
+                  : "This preview covers restaurants and cafés only."}
+              </p>
+              <div className="field">
+                <label htmlFor="city">City</label>
+                <input
+                  id="city"
+                  autoComplete="address-level2"
+                  value={form.city}
+                  onChange={(e) => change({ city: e.target.value })}
+                  aria-invalid={!!errors.city}
+                  aria-describedby={errors.city ? "city-error" : undefined}
+                />
+                {errors.city && (
+                  <p id="city-error" className="field-error">
+                    {errors.city}
+                  </p>
+                )}
+              </div>
+              <div className="field">
+                <label htmlFor="description">
+                  Describe your place in one sentence
+                </label>
+                <input
+                  id="description"
+                  value={form.description}
+                  onChange={(e) => change({ description: e.target.value })}
+                  aria-invalid={!!errors.description}
+                  aria-describedby={
+                    errors.description
+                      ? "description-error"
+                      : "description-help"
+                  }
+                />
+                <p id="description-help" className="helper">
+                  For example: Family-run Lebanese café known for breakfast.
+                </p>
+                {errors.description && (
+                  <p id="description-error" className="field-error">
+                    {errors.description}
+                  </p>
+                )}
+              </div>
+              <fieldset
+                aria-describedby={
+                  errors.channels ? "channels-error" : "channels-help"
+                }
+              >
+                <legend>Where do you post?</legend>
+                <div className="select-chips">
+                  {["Instagram", "TikTok"].map((channel) => (
+                    <button
+                      type="button"
+                      key={channel}
+                      aria-pressed={form.channels.includes(channel)}
+                      className={`choice ${form.channels.includes(channel) ? "selected" : ""}`}
+                      onClick={() =>
+                        change({
+                          channels: form.channels.includes(channel)
+                            ? form.channels.filter((c) => c !== channel)
+                            : [...form.channels, channel],
+                        })
+                      }
+                    >
+                      {channel}
+                    </button>
+                  ))}
+                  <span className="choice unavailable" aria-disabled="true">
+                    YouTube Shorts
+                  </span>
+                </div>
+                <p className="helper" id="channels-help">
+                  We study Instagram and TikTok videos.
+                </p>
+                {errors.channels && (
+                  <p className="field-error" id="channels-error">
+                    {errors.channels}
+                  </p>
+                )}
+              </fieldset>
+            </fieldset>
+          </Panel>
+          <div className="form-footer">
+            <Button type="submit" disabled={unsupported} loading={busy}>
+              {variant === "starting"
+                ? "Opening your agents at work"
+                : variant === "submitting"
+                  ? "Starting your agents"
+                  : "Start my agents"}{" "}
+              {!busy && <span aria-hidden="true">→</span>}
+            </Button>
+            <p className="helper">Nothing is posted without your approval.</p>
+          </div>
+        </form>
+      </div>
+      <AgentList
+        statuses={
+          variant === "starting"
+            ? [
+                "Getting ready",
+                "Getting ready",
+                "Getting ready",
+                "Getting ready",
+              ]
+            : undefined
+        }
+      />
+      <AgentState
+        state={
+          busy
+            ? "working"
+            : unsupported
+              ? "paused"
+              : variant === "could-not-start" ||
+                  Object.values(errors).some(Boolean)
+                ? "blocked"
+                : variant === "first-visit"
+                  ? "idle"
+                  : "needs-ok"
+        }
+        bubble={bubbles[variant] ?? bubbles.default}
+      />
+    </main>
+  );
+}
+
+const runCopy: Record<string, [string, string]> = {
+  starting: [
+    "Your agents are starting",
+    "Nora is searching first. Your other agents join in as soon as she has results.",
+  ],
+  stopped: [
+    "You stopped your agents",
+    "Your finished steps are kept. Resume where you left off, or start again with new answers.",
+  ],
+  "welcome-back": [
+    "Welcome back",
+    "Your agents kept working while you were away.",
+  ],
+  "all-done": [
+    "Your week is ready",
+    "Your agents found what is working and drafted your plan. Next, see the videos behind it.",
+  ],
+};
+export function RunFlow({ initial, forced, navigate, speed }: FlowProps) {
+  const { run, setRun } = useRun();
+  const [variant, setVariant] = useState(initial);
+  const [step, setStep] = useState(
+    forced
+      ? initial === "starting"
+        ? 0
+        : initial === "all-done"
+          ? 7
+          : initial === "welcome-back"
+            ? 5
+            : 3
+      : run.step,
+  );
+  const [expanded, setExpanded] = useState(initial === "step-open" ? 3 : -1);
+  const [playing, setPlaying] = useState(!forced && run.running);
+  const [stopOpen, setStopOpen] = useState(initial === "stop-confirm");
+  useEffect(() => {
+    if (!playing || step >= 7) return;
+    const t = setTimeout(() => {
+      const next = step + 1;
+      setStep(next);
+      setRun((s) => ({ ...s, step: next, running: next < 7 }));
+      setVariant(next === 7 ? "all-done" : "working");
+    }, speed / 7);
+    return () => clearTimeout(t);
+  }, [playing, step, speed, setRun]);
+  const resume = () => {
+    setVariant("working");
+    setPlaying(true);
+    setRun((s) => ({ ...s, running: true }));
+  };
+  const [title, subtitle] = runCopy[variant] ?? [
+    "Your agents are on it",
+    "Nora, Maher, Sara and Adam are working through your week. Nothing goes live without your approval.",
+  ];
+  const agentIndex =
+    step < 2 ? 0 : step < 4 ? 1 : step === 4 ? 2 : step === 5 ? 1 : 3;
+  return (
+    <main className="app-content">
+      <div className="run-grid">
+        <div>
+          <Title eyebrow="YOUR AGENTS AT WORK" title={title}>
+            <p>{subtitle}</p>
+          </Title>
+          <div className="chips context-chips">
+            <Chip>{run.onboarding.sector}</Chip>
+            <Chip>{run.onboarding.city || "Dubai"}</Chip>
+            <Chip>
+              {run.onboarding.channels.join(" and ") || "Instagram and TikTok"}
+            </Chip>
+          </div>
+          {variant === "few-videos-found" && (
+            <Banner title="One quick decision">
+              <p>
+                Nora found fewer videos than usual. Only [N] videos matched.
+                Your agents can still write your plan, but with fewer examples.
+                Maher will mark his confidence as low.
+              </p>
+              <div className="actions">
+                <Button onClick={resume}>Continue with [N] videos</Button>
+                <Button tone="secondary" onClick={resume}>
+                  Broaden the search
+                </Button>
+              </div>
+            </Banner>
+          )}
+          {variant === "oriane-unreachable" && (
+            <Banner title="We could not reach Oriane">
+              <p>
+                Your agents are using saved results from a past run. You can try
+                Oriane again.
+              </p>
+              <Button
+                onClick={() => {
+                  setStep(0);
+                  resume();
+                }}
+              >
+                Try Oriane again
+              </Button>
+            </Banner>
+          )}
+          {variant === "agent-failed" && (
+            <Banner title="One step needs you" error>
+              <p>
+                Maher could not make the test clip. Kling did not return a clip.
+                Your shot list is safe.
+              </p>
+              <div className="actions">
+                <Button onClick={resume}>Try again</Button>
+                <Button tone="secondary" onClick={resume}>
+                  Continue without the clip
+                </Button>
+              </div>
+            </Banner>
+          )}
+          {(variant === "credit-limit-reached" || run.spent >= 700) && (
+            <Banner title="You have used all 700 Higgsfield credits">
+              <p>
+                Maher will finish the shot list and prompts, but he cannot make
+                a new clip. Your agents carry on.
+              </p>
+              <Button onClick={resume}>Continue with shot list</Button>
+              <Button tone="secondary" onClick={() => navigate("scripts")}>
+                Fix in edit
+              </Button>
+            </Banner>
+          )}
+          <Panel className="progress-panel">
+            <div className="spread">
+              <span aria-live="polite">
+                {step === 7 ? "7 of 7 steps complete" : `Step ${step + 1} of 7`}
+              </span>
+              <span className="muted small">
+                {playing ? "Replaying saved steps" : "Saved replay"}
+              </span>
+              {variant !== "stopped" && step < 7 && (
+                <Button
+                  tone="secondary"
+                  onClick={() => {
+                    setPlaying(false);
+                    setStopOpen(true);
+                  }}
+                >
+                  Stop run
+                </Button>
+              )}
+            </div>
+            <progress
+              value={step === 7 ? 7 : step + 0.5}
+              max={7}
+              aria-label="Agent steps complete"
+            />
+          </Panel>
+          <ol className="step-list">
+            {steps.map((label, i) => (
+              <li
+                key={label}
+                className={`${i === step ? "active" : ""} ${i > step ? "waiting" : ""}`}
+              >
+                <button
+                  className="step-button"
+                  onClick={() => setExpanded(expanded === i ? -1 : i)}
+                  aria-expanded={expanded === i}
+                >
+                  <Avatar
+                    agent={
+                      i < 2
+                        ? "nora"
+                        : i === 4
+                          ? "sara"
+                          : i === 6
+                            ? "adam"
+                            : "maher"
+                    }
+                  />
+                  <span>
+                    {label}
+                    <small>
+                      {i === 0 && variant === "oriane-unreachable"
+                        ? "Oriane did not respond · using saved results"
+                        : i === 3
+                          ? "What the top videos have in common"
+                          : i === 5
+                            ? "Kling · a shot list and one short clip"
+                            : "Built on the winning formats"}
+                    </small>
+                  </span>
+                  <Chip tone={i === step ? "accent" : "neutral"}>
+                    {i === 0 && variant === "oriane-unreachable"
+                      ? "Saved results"
+                      : i < step
+                        ? "Done"
+                        : i === step
+                          ? "Working"
+                          : "Waiting"}
+                  </Chip>
+                </button>
+                {expanded === i && (
+                  <div className="step-detail">
+                    <p>
+                      {i === 3
+                        ? "Maher compares hooks, shot length and on-screen text across the winning videos, then notes what they share. He marks how sure he is about each pattern."
+                        : fixtures.report.output.framing}
+                    </p>
+                    <div className="chips">
+                      <Chip>Reason</Chip>
+                      <Chip>Tool · Oriane frames</Chip>
+                      <Chip>Sources · [N] videos</Chip>
+                    </div>
+                    <Button tone="ghost" onClick={() => navigate("videos")}>
+                      Open the winning videos →
+                    </Button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+          {variant === "stopped" && (
+            <div className="actions">
+              <Button onClick={resume}>Resume</Button>
+              <Button
+                tone="secondary"
+                onClick={() => {
+                  setRun((s) => ({ ...initialRun(), spent: s.spent }));
+                  navigate("start");
+                }}
+              >
+                Start over
+              </Button>
+            </div>
+          )}
+          {step === 7 ? (
+            <Button onClick={() => navigate("videos")}>
+              See what is winning →
+            </Button>
+          ) : (
+            variant !== "stopped" && (
+              <Button
+                tone="ghost"
+                onClick={() => {
+                  setStep(7);
+                  setPlaying(false);
+                  setRun((s) => ({ ...s, step: 7, running: false }));
+                  setVariant("all-done");
+                }}
+              >
+                Fast-forward saved replay →
+              </Button>
+            )
+          )}
+        </div>
+        <div className="sidebar">
+          <AgentList
+            statuses={["nora", "maher", "sara", "adam"].map((_, i) =>
+              step === 7
+                ? "Done"
+                : i === agentIndex
+                  ? "Working"
+                  : i < agentIndex
+                    ? "Done"
+                    : "Waiting",
+            )}
+          />
+          <Panel>
+            <h2>What Nora searched</h2>
+            {step === 0 ? (
+              <p>Queries appear here as Nora runs them.</p>
+            ) : (
+              <>
+                <div className="chips">
+                  {fixtures.queries.output.queries.map((q) => (
+                    <Chip key={q.text}>{q.text}</Chip>
+                  ))}
+                </div>
+                <p className="helper">Found [N] videos · kept [N] winners</p>
+              </>
+            )}
+          </Panel>
+        </div>
+      </div>
+      {!stopOpen && (
+        <AgentState
+          agent={variant === "agent-failed" ? "maher" : "nora"}
+          state={
+            variant === "stopped"
+              ? "paused"
+              : step === 7
+                ? "done"
+                : variant === "agent-failed" || variant === "oriane-unreachable"
+                  ? "blocked"
+                  : variant === "few-videos-found"
+                    ? "needs-ok"
+                    : "working"
+          }
+        />
+      )}
+      {stopOpen && (
+        <Dialog
+          title="Stop your agents?"
+          onClose={() => {
+            setStopOpen(false);
+            setPlaying(true);
+          }}
+        >
+          <p>
+            Your agents will stop after the step they are on. Everything they
+            have finished is kept.
+          </p>
+          <div className="actions">
+            <Button
+              onClick={() => {
+                setStopOpen(false);
+                setPlaying(true);
+              }}
+            >
+              Keep going
+            </Button>
+            <Button
+              tone="secondary"
+              onClick={() => {
+                setStopOpen(false);
+                setPlaying(false);
+                setVariant("stopped");
+                setRun((s) => ({ ...s, running: false }));
+              }}
+            >
+              Stop run
+            </Button>
+          </div>
+        </Dialog>
+      )}
+    </main>
+  );
+}
+
+export function VideosFlow({ initial, navigate }: FlowProps) {
+  const { run, setRun } = useRun();
+  const [variant, setVariant] = useState(initial);
+  const [source, setSource] = useState<Video | null>(
+    initial === "source-video-open" ? videos[0] : null,
+  );
+  const [channel, setChannel] = useState("All");
+  useEffect(() => {
+    if (variant !== "loading") return;
+    const t = setTimeout(() => setVariant("success"), 900);
+    return () => clearTimeout(t);
+  }, [variant]);
+  const recover = () => setVariant("loading");
+  return (
+    <main className="app-content">
+      <Title eyebrow="WHAT IS WINNING" title="What is winning in Dubai cafés">
+        <p>
+          Maher studied [N] videos and grouped the winners into 4 formats. Open
+          any video to see why he picked it.
+        </p>
+      </Title>
+      <div className="chips context-chips">
+        <Chip>Dubai cafés</Chip>
+        {["All", "Instagram", "TikTok"].map((c) => (
+          <button
+            key={c}
+            className={`choice ${channel === c ? "selected" : ""}`}
+            aria-pressed={channel === c}
+            onClick={() => setChannel(c)}
+          >
+            {c}
+          </button>
+        ))}
+        <Chip>Last 90 days</Chip>
+        <span className="muted small">
+          Sorted by views against account size
+        </span>
+        <Chip>Sample thumbnails</Chip>
+      </div>
+      {variant === "thin-data" && (
+        <Banner title="One format has little data">
+          <p>
+            Café walk-through is based on [N] videos. Maher marks it low
+            confidence, so treat it as a guess.
+          </p>
+        </Banner>
+      )}
+      {variant === "loading" ? (
+        <>
+          <h2>Grouping the winners</h2>
+          {[1, 2, 3].map((n) => (
+            <Panel key={n}>
+              <Skeleton lines={5} />
+            </Panel>
+          ))}
+        </>
+      ) : ["no-results", "could-not-load"].includes(variant) ? (
+        <Panel className="empty">
+          <h2>
+            {variant === "no-results"
+              ? "No videos matched this search"
+              : "We could not load the videos"}
+          </h2>
+          <p>
+            {variant === "no-results"
+              ? "Oriane found nothing for Dubai cafés on Instagram and TikTok in the last 90 days. Try another channel or a wider area."
+              : "Oriane did not respond. Use the saved results from a past run, or try again. Your agents’ work is safe."}
+          </p>
+          <div className="actions">
+            <Button onClick={recover}>
+              {variant === "no-results"
+                ? "Broaden the search"
+                : "Use saved results"}
+            </Button>
+            <Button
+              tone="secondary"
+              onClick={() =>
+                variant === "no-results" ? navigate("start") : recover()
+              }
+            >
+              {variant === "no-results" ? "Change my answers" : "Try again"}
+            </Button>
+          </div>
+        </Panel>
+      ) : (
+        <div className="format-list">
+          {fixtures.formats.output.formats.map((format, i) => {
+            const items = format.videoIds
+              .map((id) => videos.find((v) => v.id === id))
+              .filter((v): v is Video => !!v)
+              .filter((v) => channel === "All" || v.platform === channel);
+            const shown =
+              variant === "thin-data" && i === 3 ? items.slice(0, 2) : items;
+            return (
+              <Panel key={format.id} className="format-row">
+                <div className="format-info">
+                  <p className="overline muted">FORMAT {i + 1} · [N] VIDEOS</p>
+                  <h2>{format.name}</h2>
+                  <p className="overline">WHY THIS WORKS</p>
+                  <p>{format.why}</p>
+                  <div className="chips">
+                    <Chip
+                      tone={format.confidence === "High" ? "gold" : "neutral"}
+                    >
+                      {format.confidence} confidence
+                      {i === 3 && variant === "thin-data"
+                        ? " · only [N] videos"
+                        : ""}
+                    </Chip>
+                    <Chip>
+                      {metricText(format.metricX, fixtures.formats.status)}×
+                      views vs followers
+                    </Chip>
+                  </div>
+                </div>
+                <div className="video-grid">
+                  {shown.map((v, index) => (
+                    <button
+                      className="video-card"
+                      key={`${v.id}-${index}`}
+                      onClick={() => setSource(v)}
+                      aria-label={`Open ${format.name} source ${index + 1}`}
+                    >
+                      <span className="thumbnail">
+                        <Image
+                          src={v.thumbnail ?? "/design/f62de3013c227fd0.png"}
+                          alt="Example food thumbnail, not an Oriane capture"
+                          fill
+                          sizes="150px"
+                          style={{
+                            objectPosition: `${30 + index * 10}% center`,
+                          }}
+                        />
+                        <span className="video-length">
+                          {metricText(v.length_s, fixtures.queries.status)}s
+                        </span>
+                        <span className="view-count">
+                          {metricText(v.views, fixtures.queries.status)}K views
+                        </span>
+                      </span>
+                      <span>
+                        {fixtures.queries.status === "final"
+                          ? v.handle
+                          : "@[handle]"}
+                      </span>
+                      <small>[N]× account size</small>
+                    </button>
+                  ))}
+                </div>
+              </Panel>
+            );
+          })}
+        </div>
+      )}
+      {!["no-results", "could-not-load", "loading"].includes(variant) && (
+        <div className="actions section-actions">
+          <Button onClick={() => navigate("scripts")}>
+            See scripts and shot list →
+          </Button>
+          <Button
+            tone="secondary"
+            onClick={() => {
+              setChannel("All");
+              recover();
+            }}
+          >
+            Broaden the search
+          </Button>
+          <span className="muted small">
+            Next: Sara&apos;s scripts and Maher&apos;s shot list
+          </span>
+        </div>
+      )}
+      {source && (
+        <Dialog title="Source video" drawer onClose={() => setSource(null)}>
+          <p className="overline">SOURCE VIDEO · {source.platform}</p>
+          <div className="source-image">
+            <Image
+              src={source.thumbnail ?? "/design/f62de3013c227fd0.png"}
+              alt="Sample thumbnail, not a source clip"
+              fill
+              sizes="420px"
+            />
+          </div>
+          <p>
+            {fixtures.queries.status === "final" ? source.handle : "@[handle]"}
+          </p>
+          <div className="source-metrics">
+            {[
+              ["Views", metricText(source.views, fixtures.queries.status)],
+              ["Likes", "[N]"],
+              ["Views vs followers", "[N]×"],
+              [
+                "Length",
+                metricText(source.length_s, fixtures.queries.status) + "s",
+              ],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <small>{label}</small>
+                <p>{value}</p>
+              </div>
+            ))}
+          </div>
+          <p className="overline">WHY MAHER PICKED IT</p>
+          <p>{fixtures.formats.output.formats[0]?.why}</p>
+          <p className="overline">FIRST 3 SECONDS</p>
+          <p>{fixtures.report.output.hookTypes[0]}</p>
+          <div className="chips">
+            <Chip>Transcript: not captured</Chip>
+            <Chip>Frames: not available</Chip>
+          </div>
+          <div className="actions">
+            <Button
+              onClick={() => {
+                setRun((s) => ({
+                  ...s,
+                  referenceIds: [...new Set([...s.referenceIds, source.id])],
+                }));
+                setSource(null);
+              }}
+            >
+              {run.referenceIds.includes(source.id)
+                ? "Reference selected"
+                : "Use as a reference"}
+            </Button>
+            {source.url && fixtures.queries.status === "final" ? (
+              <a
+                className="button secondary"
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open on {source.platform}
+              </a>
+            ) : (
+              <Button disabled tone="secondary">
+                Source link not captured
+              </Button>
+            )}
+          </div>
+        </Dialog>
+      )}
+    </main>
+  );
+}

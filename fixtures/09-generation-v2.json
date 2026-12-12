@@ -1,0 +1,27 @@
+{
+  "step": 9,
+  "agent": "maher",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "08-qc-report-v1.json"
+  ],
+  "output": {
+    "prompt": "Overhead shot of a plated café breakfast dish. A spoon pours warm sauce over the plate. Steam rises slowly and stays visible for the whole shot, thick enough to see in every frame. Static camera, soft window light from the left, shallow depth of field. No text, no people, no logos. 9:16 vertical, 15 seconds.",
+    "creditsEstimated": "[N]",
+    "creditsActual": "[N]",
+    "clip": null,
+    "poster": "/design/f62de3013c227fd0.png",
+    "diff": {
+      "added": [
+        "Steam rises slowly and stays visible for the whole shot.",
+        "The spoon moves in one straight line."
+      ],
+      "removed": [
+        "Any mention of a fast camera move."
+      ]
+    }
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

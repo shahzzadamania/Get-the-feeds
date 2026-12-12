@@ -1,0 +1,219 @@
+{
+  "step": 1,
+  "agent": "nora",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "00-onboarding.json"
+  ],
+  "output": {
+    "queries": [
+      {
+        "text": "Dubai café breakfast reels",
+        "totalCount": "[N]",
+        "items": [
+          {
+            "id": "sample-1",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-2",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-3",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-4",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-5",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          }
+        ]
+      },
+      {
+        "text": "All-day breakfast café",
+        "totalCount": "[N]",
+        "items": [
+          {
+            "id": "sample-1",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-2",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-3",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-4",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-5",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          }
+        ]
+      },
+      {
+        "text": "Café behind the scenes",
+        "totalCount": "[N]",
+        "items": [
+          {
+            "id": "sample-1",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-2",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-3",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-4",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-5",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          }
+        ]
+      },
+      {
+        "text": "Latte art short videos",
+        "totalCount": "[N]",
+        "items": [
+          {
+            "id": "sample-1",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-2",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-3",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-4",
+            "handle": "@[handle]",
+            "platform": "TikTok",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          },
+          {
+            "id": "sample-5",
+            "handle": "@[handle]",
+            "platform": "Instagram",
+            "views": "[N]",
+            "followers": "[N]",
+            "length_s": "[N]",
+            "thumbnail": "/design/f62de3013c227fd0.png"
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

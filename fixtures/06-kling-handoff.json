@@ -1,0 +1,25 @@
+{
+  "step": 6,
+  "agent": "maher",
+  "status": "example",
+  "produced_at": null,
+  "inputs": [
+    "05-shotlist-and-bible.json"
+  ],
+  "output": {
+    "shots": [
+      {
+        "n": 3,
+        "prompt": "Overhead shot of a plated café breakfast dish. A spoon pours warm sauce over the plate. Steam rises slowly and stays visible for the whole shot. Static camera, soft window light from the left, shallow depth of field. No text, no people, no logos. 9:16 vertical, 15 seconds.",
+        "references": [
+          "sample-1"
+        ],
+        "durationS": 15,
+        "aspect": "9:16",
+        "resolution": "[N]"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Example content from Figma, not a captured agent response. Metrics remain literal placeholders."
+}

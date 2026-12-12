@@ -1,0 +1,13 @@
+{
+  "cap": 700,
+  "spent": 64,
+  "entries": [
+    {
+      "when": "2026-12-12",
+      "what": "Hero video work: documented in master brief section 9; no per-clip allocation confirmed.",
+      "model": "kling-3.0",
+      "estimated": null,
+      "actual": 64
+    }
+  ]
+}
