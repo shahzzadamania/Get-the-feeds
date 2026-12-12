@@ -48,7 +48,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
   const pending = total - approved - skipped;
   const locked = variant === "saving";
   const update = (id: string, patch: Partial<Choices[string]>) => {
-    if(locked)return;
+    if (locked) return;
     const next = { ...choices, [id]: { ...choices[id], ...patch } };
     setChoices(next);
     setRun((s) => ({ ...s, choices: next }));
@@ -56,7 +56,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
   };
   useEffect(() => {
     // A forced loading frame is a preview, not the user's Save action.
-    if (variant !== "saving" || (forced && initial === 'saving')) return;
+    if (variant !== "saving" || (forced && initial === "saving")) return;
     const t = setTimeout(() => {
       setRun((s) => ({
         ...s,
@@ -183,7 +183,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
-                        if(locked)return;
+                        if (locked) return;
                         if (hook.trim()) {
                           update(idea.id, { hook: hook.trim() });
                           setEditing(null);
@@ -202,12 +202,13 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
                         Sara rewrites the script to match your change.
                       </p>
                       <div className="actions">
-                        <Button type="submit" disabled={locked||!hook.trim()}>
+                        <Button type="submit" disabled={locked || !hook.trim()}>
                           Save change
                         </Button>
                         <Button
                           tone="secondary"
-                          disabled={locked} onClick={() => setEditing(null)}
+                          disabled={locked}
+                          onClick={() => setEditing(null)}
                         >
                           Cancel
                         </Button>
@@ -579,10 +580,24 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
             </Banner>
           )}
           {variant === "export-failed" && (
-        <Banner title="We could not make your files" error>
-          <p>Your week is saved. The PDF font supports Latin text; other scripts can be downloaded losslessly as CSV.</p>
-          <Button onClick={exportWeek}>Try again</Button>
-          <Button tone="secondary" onClick={()=>downloadFile(csv,'text/csv;charset=utf-8','natashh-week-nothing-posted.csv')}>Download CSV instead</Button>
+            <Banner title="We could not make your files" error>
+              <p>
+                Your week is saved. The PDF font supports Latin text; other
+                scripts can be downloaded losslessly as CSV.
+              </p>
+              <Button onClick={exportWeek}>Try again</Button>
+              <Button
+                tone="secondary"
+                onClick={() =>
+                  downloadFile(
+                    csv,
+                    "text/csv;charset=utf-8",
+                    "natashh-week-nothing-posted.csv",
+                  )
+                }
+              >
+                Download CSV instead
+              </Button>
             </Banner>
           )}
           <div className="day-grid">
@@ -617,29 +632,31 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
               );
             })}
           </div>
-          {variant!=='export-ready'&&<Panel className="export-panel">
-            <div>
-              <h2>Take your week with you</h2>
-              <p>
-                You get a PDF to share and a CSV for your own calendar. Nothing
-                is posted for you.
-              </p>
-            </div>
-            <div className="actions">
-              <Button loading={variant === "exporting"} onClick={exportWeek}>
-                {variant === "exporting"
-                  ? "Preparing your files"
-                  : "Export my week →"}
-              </Button>
-              <Button
-                tone="secondary"
-                disabled={variant === "exporting"}
-                onClick={copy}
-              >
-                Copy to my calendar
-              </Button>
-            </div>
-          </Panel>}
+          {variant !== "export-ready" && (
+            <Panel className="export-panel">
+              <div>
+                <h2>Take your week with you</h2>
+                <p>
+                  You get a PDF to share and a CSV for your own calendar.
+                  Nothing is posted for you.
+                </p>
+              </div>
+              <div className="actions">
+                <Button loading={variant === "exporting"} onClick={exportWeek}>
+                  {variant === "exporting"
+                    ? "Preparing your files"
+                    : "Export my week →"}
+                </Button>
+                <Button
+                  tone="secondary"
+                  disabled={variant === "exporting"}
+                  onClick={copy}
+                >
+                  Copy to my calendar
+                </Button>
+              </div>
+            </Panel>
+          )}
           {variant === "export-ready" && (
             <Panel className="downloads">
               <Banner title="Your files are ready">

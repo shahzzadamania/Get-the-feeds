@@ -11,7 +11,7 @@ import {
   type Video,
 } from "@/lib/fixtures";
 import { initialRun, validateOnboarding } from "@/lib/demo-state";
-import {replayStepStatus,stepAgents} from '@/lib/replay';
+import { replayStepStatus, stepAgents } from "@/lib/replay";
 import { useRun } from "./run-provider";
 import {
   AgentList,
@@ -54,7 +54,11 @@ export function StartFlow({ initial, forced, navigate }: FlowProps) {
   const { run, setRun } = useRun();
   const [variant, setVariant] = useState(initial);
   const [form, setForm] = useState<Onboarding>(() =>
-    !forced || (initial==='could-not-start'&&(run.onboarding.city||run.onboarding.description||run.onboarding.channels.length))
+    !forced ||
+    (initial === "could-not-start" &&
+      (run.onboarding.city ||
+        run.onboarding.description ||
+        run.onboarding.channels.length))
       ? run.onboarding
       : initial === "first-visit" || initial === "all-fields-need-attention"
         ? {
@@ -82,10 +86,19 @@ export function StartFlow({ initial, forced, navigate }: FlowProps) {
     const next = { ...form, ...update };
     setForm(next);
     setRun((s) => ({ ...s, onboarding: next }));
-    const validation=validateOnboarding(next);
-    const remaining={city:errors.city?validation.city:'',description:errors.description?validation.description:'',channels:errors.channels?validation.channels:''};
+    const validation = validateOnboarding(next);
+    const remaining = {
+      city: errors.city ? validation.city : "",
+      description: errors.description ? validation.description : "",
+      channels: errors.channels ? validation.channels : "",
+    };
     setErrors(remaining);
-    if(!Object.values(remaining).some(Boolean))setVariant(next.sector==='Restaurant or café'?'default':'other-sector-selected');
+    if (!Object.values(remaining).some(Boolean))
+      setVariant(
+        next.sector === "Restaurant or café"
+          ? "default"
+          : "other-sector-selected",
+      );
     if (update.sector)
       setVariant(
         update.sector === "Restaurant or café"
@@ -103,7 +116,12 @@ export function StartFlow({ initial, forced, navigate }: FlowProps) {
       return;
     }
     // A new brief starts a new replay, not the previous business's approvals.
-    setRun((s) => ({ ...initialRun(), spent:s.spent, onboarding: form, running: true }));
+    setRun((s) => ({
+      ...initialRun(),
+      spent: s.spent,
+      onboarding: form,
+      running: true,
+    }));
     setVariant("submitting");
   };
   useEffect(() => {
@@ -150,110 +168,132 @@ export function StartFlow({ initial, forced, navigate }: FlowProps) {
           noValidate
         >
           <Panel>
-            {variant==='starting'?<div className="onboarding-summary"><p className="overline">Place</p><p>{form.sector}</p><p className="overline">City</p><p>{form.city}</p><p className="overline">About</p><p>{form.description}</p><p className="overline">Channels</p><div className="chips">{form.channels.map(c=><Chip key={c} tone="accent">{c}</Chip>)}</div></div>:
-            <fieldset disabled={busy}>
-              <legend>What kind of place is it?</legend>
-              <div className="select-chips">
-                {[
-                  "Restaurant or café",
-                  "Clinic or salon",
-                  "Gym or wellness",
-                  "Car garage",
-                ].map((sector) => (
-                  <button
-                    type="button"
-                    key={sector}
-                    aria-pressed={form.sector === sector}
-                    className={`choice ${form.sector === sector ? "selected" : ""}`}
-                    onClick={() => change({ sector })}
-                  >
-                    {sector}
-                  </button>
-                ))}
+            {variant === "starting" ? (
+              <div className="onboarding-summary">
+                <p className="overline">Place</p>
+                <p>{form.sector}</p>
+                <p className="overline">City</p>
+                <p>{form.city}</p>
+                <p className="overline">About</p>
+                <p>{form.description}</p>
+                <p className="overline">Channels</p>
+                <div className="chips">
+                  {form.channels.map((c) => (
+                    <Chip key={c} tone="accent">
+                      {c}
+                    </Chip>
+                  ))}
+                </div>
               </div>
-              <p className="helper">
-                {unsupported
-                  ? "This preview covers restaurants and cafés only. Choose Restaurant or café to start."
-                  : "This preview covers restaurants and cafés only."}
-              </p>
-              <div className="field">
-                <label htmlFor="city">City</label>
-                <input
-                  id="city"
-                  autoComplete="address-level2"
-                  value={form.city}
-                  onChange={(e) => change({ city: e.target.value })}
-                  aria-invalid={!!errors.city}
-                  aria-describedby={errors.city ? "city-error" : undefined}
-                />
-                {errors.city && (
-                  <p id="city-error" className="field-error">
-                    {errors.city}
-                  </p>
-                )}
-              </div>
-              <div className="field">
-                <label htmlFor="description">
-                  Describe your place in one sentence
-                </label>
-                <input
-                  id="description"
-                  value={form.description}
-                  onChange={(e) => change({ description: e.target.value })}
-                  aria-invalid={!!errors.description}
-                  aria-describedby={
-                    errors.description
-                      ? "description-error"
-                      : "description-help"
-                  }
-                />
-                <p id="description-help" className="helper">
-                  For example: Family-run Lebanese café known for breakfast.
-                </p>
-                {errors.description && (
-                  <p id="description-error" className="field-error">
-                    {errors.description}
-                  </p>
-                )}
-              </div>
-              <fieldset
-                aria-describedby={
-                  errors.channels ? "channels-error" : "channels-help"
-                }
-              >
-                <legend>Where do you post?</legend>
+            ) : (
+              <fieldset disabled={busy}>
+                <legend>What kind of place is it?</legend>
                 <div className="select-chips">
-                  {["Instagram", "TikTok"].map((channel) => (
+                  {[
+                    "Restaurant or café",
+                    "Clinic or salon",
+                    "Gym or wellness",
+                    "Car garage",
+                  ].map((sector) => (
                     <button
                       type="button"
-                      key={channel}
-                      aria-pressed={form.channels.includes(channel)}
-                      className={`choice ${form.channels.includes(channel) ? "selected" : ""}`}
-                      onClick={() =>
-                        change({
-                          channels: form.channels.includes(channel)
-                            ? form.channels.filter((c) => c !== channel)
-                            : [...form.channels, channel],
-                        })
-                      }
+                      key={sector}
+                      aria-pressed={form.sector === sector}
+                      className={`choice ${form.sector === sector ? "selected" : ""}`}
+                      onClick={() => change({ sector })}
                     >
-                      {channel}
+                      {sector}
                     </button>
                   ))}
-                  <span className="choice unavailable" aria-disabled="true">
-                    YouTube Shorts
-                  </span>
                 </div>
-                <p className="helper" id="channels-help">
-                  We study Instagram and TikTok videos.
+                <p className="helper">
+                  {unsupported
+                    ? "This preview covers restaurants and cafés only. Choose Restaurant or café to start."
+                    : "This preview covers restaurants and cafés only."}
                 </p>
-                {errors.channels && (
-                  <p className="field-error" id="channels-error">
-                    {errors.channels}
-                  </p>
-                )}
+                <div className="field">
+                  <label htmlFor="city">City</label>
+                  <input
+                    id="city"
+                    autoComplete="address-level2"
+                    value={form.city}
+                    onChange={(e) => change({ city: e.target.value })}
+                    aria-invalid={!!errors.city}
+                    aria-describedby={errors.city ? "city-error" : undefined}
+                  />
+                  {errors.city && (
+                    <p id="city-error" className="field-error">
+                      {errors.city}
+                    </p>
+                  )}
+                </div>
+                <div className="field">
+                  <label htmlFor="description">
+                    Describe your place in one sentence
+                  </label>
+                  <input
+                    id="description"
+                    value={form.description}
+                    onChange={(e) => change({ description: e.target.value })}
+                    aria-invalid={!!errors.description}
+                    aria-describedby={
+                      errors.description
+                        ? "description-error"
+                        : "description-help"
+                    }
+                  />
+                  {!errors.description && (
+                    <p id="description-help" className="helper">
+                      For example: Family-run Lebanese café known for breakfast.
+                    </p>
+                  )}
+                  {errors.description && (
+                    <p id="description-error" className="field-error">
+                      {errors.description}
+                    </p>
+                  )}
+                </div>
+                <fieldset
+                  aria-describedby={
+                    errors.channels ? "channels-error" : "channels-help"
+                  }
+                >
+                  <legend>Where do you post?</legend>
+                  <div className="select-chips">
+                    {["Instagram", "TikTok"].map((channel) => (
+                      <button
+                        type="button"
+                        key={channel}
+                        aria-pressed={form.channels.includes(channel)}
+                        className={`choice ${form.channels.includes(channel) ? "selected" : ""}`}
+                        onClick={() =>
+                          change({
+                            channels: form.channels.includes(channel)
+                              ? form.channels.filter((c) => c !== channel)
+                              : [...form.channels, channel],
+                          })
+                        }
+                      >
+                        {channel}
+                      </button>
+                    ))}
+                    <span className="choice unavailable" aria-disabled="true">
+                      YouTube Shorts
+                    </span>
+                  </div>
+                  {!errors.channels && (
+                    <p className="helper" id="channels-help">
+                      We study Instagram and TikTok videos.
+                    </p>
+                  )}
+                  {errors.channels && (
+                    <p className="field-error" id="channels-error">
+                      {errors.channels}
+                    </p>
+                  )}
+                </fieldset>
               </fieldset>
-            </fieldset>}
+            )}
           </Panel>
           <div className="form-footer">
             <Button type="submit" disabled={unsupported} loading={busy}>
@@ -282,18 +322,24 @@ export function StartFlow({ initial, forced, navigate }: FlowProps) {
       />
       <AgentState
         state={
-          variant==='starting'?'done':busy
-            ? "working"
-            : unsupported
-              ? "paused"
-              : variant === "could-not-start" ||
-                  Object.values(errors).some(Boolean)
-                ? "blocked"
-                : variant === "first-visit"
-                  ? "idle"
-                  : "needs-ok"
+          variant === "starting"
+            ? "done"
+            : busy
+              ? "working"
+              : unsupported
+                ? "paused"
+                : variant === "could-not-start" ||
+                    Object.values(errors).some(Boolean)
+                  ? "blocked"
+                  : variant === "first-visit"
+                    ? "idle"
+                    : "needs-ok"
         }
-        bubble={unsupported?bubbles['other-sector-selected']:bubbles[variant] ?? bubbles.default}
+        bubble={
+          unsupported
+            ? bubbles["other-sector-selected"]
+            : (bubbles[variant] ?? bubbles.default)
+        }
       />
     </main>
   );
@@ -317,25 +363,50 @@ const runCopy: Record<string, [string, string]> = {
     "Your agents found what is working and drafted your plan. Next, see the videos behind it.",
   ],
 };
-export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowProps) {
+export function RunFlow({
+  initial,
+  forced,
+  navigate,
+  speed,
+  cap = false,
+}: FlowProps) {
   const { run, setRun } = useRun();
   const [variant, setVariant] = useState(initial);
   const [step, setStep] = useState(
-    forced ? ({starting:0,'all-done':7,'welcome-back':5,'few-videos-found':1,'agent-failed':5,'credit-limit-reached':6}[initial]??3) : run.step,
+    forced
+      ? ({
+          starting: 0,
+          "all-done": 7,
+          "welcome-back": 5,
+          "few-videos-found": 1,
+          "agent-failed": 5,
+          "credit-limit-reached": 6,
+        }[initial] ?? 3)
+      : run.step,
   );
   const [expanded, setExpanded] = useState(initial === "step-open" ? 3 : -1);
-  const [playing, setPlaying] = useState((!forced && run.running)||initial==='oriane-unreachable');
-  const limited=cap||run.spent>=700;
-  const skipped=run.clipSkipped||limited;
-  const [notice,setNotice]=useState('');
-  const statuses=steps.map((_,i)=>replayStepStatus(i,step,variant,skipped,run.savedResults));
+  const [playing, setPlaying] = useState(
+    (!forced && run.running) || initial === "oriane-unreachable",
+  );
+  const limited = cap || run.spent >= 700;
+  const skipped = run.clipSkipped || limited;
+  const [notice, setNotice] = useState("");
+  const statuses = steps.map((_, i) =>
+    replayStepStatus(i, step, variant, skipped, run.savedResults),
+  );
   const [stopOpen, setStopOpen] = useState(initial === "stop-confirm");
   useEffect(() => {
     if (!playing || step >= 7) return;
     const t = setTimeout(() => {
       const next = step + 1;
       setStep(next);
-      setRun((s) => ({ ...s, step: next, running: next < 7, savedResults:s.savedResults||initial==='oriane-unreachable',clipSkipped:s.clipSkipped||limited }));
+      setRun((s) => ({
+        ...s,
+        step: next,
+        running: next < 7,
+        savedResults: s.savedResults || initial === "oriane-unreachable",
+        clipSkipped: s.clipSkipped || limited,
+      }));
       setVariant(next === 7 ? "all-done" : "working");
     }, speed / 7);
     return () => clearTimeout(t);
@@ -349,7 +420,7 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
     "Your agents are on it",
     "Nora, Maher, Sara and Adam are working through your week. Nothing goes live without your approval.",
   ];
-  const activeAgent=stepAgents[step];
+  const activeAgent = stepAgents[step];
   return (
     <main className="app-content">
       <div className="run-grid">
@@ -357,10 +428,14 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
           <Title eyebrow="YOUR AGENTS AT WORK" title={title}>
             <p>{subtitle}</p>
           </Title>
-          {notice&&<Banner title={notice}/>}
+          {notice && <Banner title={notice} />}
           <div className="chips context-chips">
             <Chip>{run.onboarding.sector}</Chip>
-            <Chip>{run.searchScope==='wider'?'UAE cafés · wider example scope':run.onboarding.city || "Dubai"}</Chip>
+            <Chip>
+              {run.searchScope === "wider"
+                ? "UAE cafés · wider example scope"
+                : run.onboarding.city || "Dubai"}
+            </Chip>
             <Chip>
               {run.onboarding.channels.join(" and ") || "Instagram and TikTok"}
             </Chip>
@@ -373,8 +448,38 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                 Maher will mark his confidence as low.
               </p>
               <div className="actions">
-                <Button onClick={()=>{setRun(s=>({...s,thinData:true,step,running:true}));setVariant('working');setPlaying(true);}}>Continue with [N] videos</Button>
-                <Button tone="secondary" onClick={()=>{setRun(s=>({...s,thinData:false,searchScope:'wider',step:0,running:true}));setStep(0);setPlaying(true);setVariant('starting');setNotice('Replaying a wider UAE café scope over 180 days. These are example saved results, not a new Oriane search.');}}>
+                <Button
+                  onClick={() => {
+                    setRun((s) => ({
+                      ...s,
+                      thinData: true,
+                      step,
+                      running: true,
+                    }));
+                    setVariant("working");
+                    setPlaying(true);
+                  }}
+                >
+                  Continue with [N] videos
+                </Button>
+                <Button
+                  tone="secondary"
+                  onClick={() => {
+                    setRun((s) => ({
+                      ...s,
+                      thinData: false,
+                      searchScope: "wider",
+                      step: 0,
+                      running: true,
+                    }));
+                    setStep(0);
+                    setPlaying(true);
+                    setVariant("starting");
+                    setNotice(
+                      "Replaying a wider UAE café scope over 180 days. These are example saved results, not a new Oriane search.",
+                    );
+                  }}
+                >
                   Broaden the search
                 </Button>
               </div>
@@ -388,7 +493,9 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
               </p>
               <Button
                 onClick={() => {
-                  setNotice('Replaying the saved search only. Completed work is kept; no live Oriane request is made.');
+                  setNotice(
+                    "Replaying the saved search only. Completed work is kept; no live Oriane request is made.",
+                  );
                   resume();
                 }}
               >
@@ -403,8 +510,38 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                 Your shot list is safe.
               </p>
               <div className="actions">
-                <Button onClick={()=>{setRun(s=>({...s,step:5,running:true,clipSkipped:false}));setStep(5);setVariant('working');setPlaying(true);setNotice('Replaying the saved clip attempt. No new credits are charged.');}}>Try again</Button>
-                <Button tone="secondary" onClick={()=>{setRun(s=>({...s,step:6,running:true,clipSkipped:true}));setStep(6);setVariant('working');setPlaying(true);}}>
+                <Button
+                  onClick={() => {
+                    setRun((s) => ({
+                      ...s,
+                      step: 5,
+                      running: true,
+                      clipSkipped: false,
+                    }));
+                    setStep(5);
+                    setVariant("working");
+                    setPlaying(true);
+                    setNotice(
+                      "Replaying the saved clip attempt. No new credits are charged.",
+                    );
+                  }}
+                >
+                  Try again
+                </Button>
+                <Button
+                  tone="secondary"
+                  onClick={() => {
+                    setRun((s) => ({
+                      ...s,
+                      step: 6,
+                      running: true,
+                      clipSkipped: true,
+                    }));
+                    setStep(6);
+                    setVariant("working");
+                    setPlaying(true);
+                  }}
+                >
                   Continue without the clip
                 </Button>
               </div>
@@ -425,10 +562,20 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
           <Panel className="progress-panel">
             <div className="spread">
               <span aria-live="polite">
-                {step===7?'All 7 steps done':variant==='stopped'?`Stopped at step ${step+1} of 7`:`Step ${step+1} of 7${variant==='few-videos-found'?' · paused':variant==='agent-failed'?' · needs you':''}`}
+                {step === 7
+                  ? "All 7 steps done"
+                  : variant === "stopped"
+                    ? `Stopped at step ${step + 1} of 7`
+                    : `Step ${step + 1} of 7${variant === "few-videos-found" ? " · paused" : variant === "agent-failed" ? " · needs you" : ""}`}
               </span>
               <span className="muted small">
-                {step===7?'Ready now':variant==='stopped'?'Nothing is running':['few-videos-found','agent-failed'].includes(variant)?'Waiting for you':`About ${Math.max(1,Math.ceil((7-step)*speed/7000))} seconds left · saved replay`}
+                {step === 7
+                  ? "Ready now"
+                  : variant === "stopped"
+                    ? "Nothing is running"
+                    : ["few-videos-found", "agent-failed"].includes(variant)
+                      ? "Waiting for you"
+                      : `About ${Math.max(1, Math.ceil(((7 - step) * speed) / 7000))} seconds left · saved replay`}
               </span>
               {variant !== "stopped" && step < 7 && (
                 <Button
@@ -452,7 +599,7 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
             {steps.map((label, i) => (
               <li
                 key={label}
-                className={`${i === step ? "active" : ""} ${statuses[i]==='Waiting' ? "waiting" : ""}`}
+                className={`${i === step ? "active" : ""} ${statuses[i] === "Waiting" ? "waiting" : ""}`}
               >
                 <button
                   className="step-button"
@@ -473,16 +620,28 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                   <span>
                     {label}
                     <small>
-                      {i === 0 && statuses[i]==='Saved results'
+                      {i === 0 && statuses[i] === "Saved results"
                         ? "Oriane did not respond · using saved results"
                         : i === 3
                           ? "What the top videos have in common"
                           : i === 5
-                            ? skipped?'No saved clip · continue with the shot list':'Shot list ready · example clip attempt'
+                            ? skipped
+                              ? "No saved clip · continue with the shot list"
+                              : "Shot list ready · example clip attempt"
                             : "Built on the winning formats"}
                     </small>
                   </span>
-                  <Chip tone={statuses[i]==='Failed'?'negative':statuses[i]==='Needs your OK'?'gold':i===step&&variant!=='stopped'?'accent':'neutral'}>
+                  <Chip
+                    tone={
+                      statuses[i] === "Failed"
+                        ? "negative"
+                        : statuses[i] === "Needs your OK"
+                          ? "gold"
+                          : i === step && variant !== "stopped"
+                            ? "accent"
+                            : "neutral"
+                    }
+                  >
                     {statuses[i]}
                   </Chip>
                 </button>
@@ -531,7 +690,14 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                 onClick={() => {
                   setStep(7);
                   setPlaying(false);
-                  setRun((s) => ({ ...s, step: 7, running: false,clipSkipped:skipped,savedResults:s.savedResults||initial==='oriane-unreachable' }));
+                  setRun((s) => ({
+                    ...s,
+                    step: 7,
+                    running: false,
+                    clipSkipped: skipped,
+                    savedResults:
+                      s.savedResults || initial === "oriane-unreachable",
+                  }));
                   setVariant("all-done");
                 }}
               >
@@ -542,7 +708,20 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
         </div>
         <div className="sidebar">
           <AgentList
-            statuses={['nora','maher','sara','adam'].map(agent=>limited&&agent==='maher'?'Paused':agent===activeAgent ? variant==='stopped'?'Stopped':variant==='few-videos-found'||variant==='agent-failed'?'Needs your OK':'Working' : stepAgents.slice(0,step).includes(agent)?'Done':'Waiting')}
+            statuses={["nora", "maher", "sara", "adam"].map((agent) =>
+              limited && agent === "maher"
+                ? "Paused"
+                : agent === activeAgent
+                  ? variant === "stopped"
+                    ? "Stopped"
+                    : variant === "few-videos-found" ||
+                        variant === "agent-failed"
+                      ? "Needs your OK"
+                      : "Working"
+                  : stepAgents.slice(0, step).includes(agent)
+                    ? "Done"
+                    : "Waiting",
+            )}
           />
           <Panel>
             <h2>What Nora searched</h2>
@@ -554,7 +733,9 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                   {fixtures.queries.output.queries.map((q) => (
                     <Chip key={q.text}>{q.text}</Chip>
                   ))}
-                  {run.searchScope==='wider'&&<Chip>UAE cafés · last 180 days · example scope</Chip>}
+                  {run.searchScope === "wider" && (
+                    <Chip>UAE cafés · last 180 days · example scope</Chip>
+                  )}
                 </div>
                 <p className="helper">Found [N] videos · kept [N] winners</p>
               </>
@@ -564,7 +745,9 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
       </div>
       {!stopOpen && (
         <AgentState
-          agent={variant === "agent-failed" || expanded===3 ? "maher" : "nora"}
+          agent={
+            variant === "agent-failed" || expanded === 3 ? "maher" : "nora"
+          }
           state={
             variant === "stopped"
               ? "paused"
@@ -606,7 +789,7 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                 setPlaying(false);
                 setVariant("stopped");
                 setRun((s) => ({ ...s, step, running: false }));
-                navigate('run');
+                navigate("run");
               }}
             >
               Stop run
@@ -618,27 +801,44 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
   );
 }
 
-export function VideosFlow({ initial, navigate }: FlowProps) {
+export function VideosFlow({ initial, forced, navigate }: FlowProps) {
   const { run, setRun } = useRun();
   const [variant, setVariant] = useState(initial);
-  const [source, setSource] = useState<(Video & {formatId:string}) | null>(
-    initial === "source-video-open" ? {...videos[0],formatId:fixtures.formats.output.formats[0].id} : null,
+  const [source, setSource] = useState<(Video & { formatId: string }) | null>(
+    initial === "source-video-open"
+      ? { ...videos[0], formatId: fixtures.formats.output.formats[0].id }
+      : null,
   );
   const [channel, setChannel] = useState("All");
   useEffect(() => {
-    if (variant !== "loading") return;
+    if (variant !== "loading" || (forced && initial === "loading")) return;
     const t = setTimeout(() => setVariant("success"), 900);
     return () => clearTimeout(t);
-  }, [variant]);
-  const recover = () => navigate('videos');
-  const broaden=()=>{setRun(s=>({...s,searchScope:'wider',thinData:false}));navigate('videos');setVariant('loading');};
-  const scope=run.searchScope==='wider'?'UAE cafés':`${run.onboarding.city||'Dubai'} cafés`;
-  const unavailable=['loading','no-results','could-not-load'].includes(variant);
+  }, [variant, forced, initial]);
+  const recover = () => navigate("videos");
+  const broaden = () => {
+    setRun((s) => ({ ...s, searchScope: "wider", thinData: false }));
+    navigate("videos");
+    setVariant("loading");
+  };
+  const scope =
+    run.searchScope === "wider"
+      ? "UAE cafés"
+      : `${run.onboarding.city || "Dubai"} cafés`;
+  const unavailable = ["loading", "no-results", "could-not-load"].includes(
+    variant,
+  );
   return (
     <main className="app-content">
       <Title eyebrow="WHAT IS WINNING" title={`What is winning in ${scope}`}>
         <p>
-          {unavailable ? variant==='loading'?'Grouping the saved examples. Results are not ready yet.':variant==='no-results'?'No videos matched this scope. Broaden it or change your answers.':'The saved video board could not load. Your other work is safe.' : 'Maher studied [N] videos and grouped the winners into 4 formats. Open any video to see why he picked it.'}
+          {unavailable
+            ? variant === "loading"
+              ? "Grouping the saved examples. Results are not ready yet."
+              : variant === "no-results"
+                ? "No videos matched this scope. Broaden it or change your answers."
+                : "The saved video board could not load. Your other work is safe."
+            : "Maher studied [N] videos and grouped the winners into 4 formats. Open any video to see why he picked it."}
         </p>
       </Title>
       <div className="chips context-chips">
@@ -653,13 +853,20 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
             {c}
           </button>
         ))}
-        <Chip>Last {run.searchScope==='wider'?180:90} days</Chip>
+        <Chip>Last {run.searchScope === "wider" ? 180 : 90} days</Chip>
         <span className="muted small">
           Sorted by views against account size
         </span>
         <Chip>Sample thumbnails</Chip>
       </div>
-      {run.searchScope==='wider'&&<Banner title="Wider example scope"><p>UAE cafés over 180 days. Showing saved example results, not a new live search.</p></Banner>}
+      {run.searchScope === "wider" && (
+        <Banner title="Wider example scope">
+          <p>
+            UAE cafés over 180 days. Showing saved example results, not a new
+            live search.
+          </p>
+        </Banner>
+      )}
       {variant === "thin-data" && (
         <Banner title="One format has little data">
           <p>
@@ -673,7 +880,12 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
           <h2>Grouping the winners</h2>
           {[1, 2, 3].map((n) => (
             <Panel key={n} className="format-row loading-format">
-              <Skeleton lines={5} /><div className="video-grid">{[1,2,3,4,5].map(i=><div className="thumbnail skeleton" key={i}/>)}</div>
+              <Skeleton lines={5} />
+              <div className="video-grid">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div className="thumbnail skeleton" key={i} />
+                ))}
+              </div>
             </Panel>
           ))}
         </>
@@ -690,7 +902,7 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
               : "Oriane did not respond. Use the saved results from a past run, or try again. Your agents’ work is safe."}
           </p>
           <div className="actions">
-            <Button onClick={variant==='no-results'?broaden:recover}>
+            <Button onClick={variant === "no-results" ? broaden : recover}>
               {variant === "no-results"
                 ? "Broaden the search"
                 : "Use saved results"}
@@ -723,9 +935,13 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
                   <p>{format.why}</p>
                   <div className="chips">
                     <Chip
-                      tone={!run.thinData&&format.confidence === "High" ? "gold" : "neutral"}
+                      tone={
+                        !run.thinData && format.confidence === "High"
+                          ? "gold"
+                          : "neutral"
+                      }
                     >
-                      {run.thinData?'Low':format.confidence} confidence
+                      {run.thinData ? "Low" : format.confidence} confidence
                       {i === 3 && variant === "thin-data"
                         ? " · only [N] videos"
                         : ""}
@@ -741,8 +957,8 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
                     <button
                       className="video-card"
                       key={`${v.id}-${index}`}
-                      onClick={() => setSource({...v,formatId:format.id})}
-                      aria-label={`${metricText(v.length_s,fixtures.queries.status)}s ${metricText(v.views,fixtures.queries.status)}K views ${fixtures.queries.status==='final'?v.handle:'@[handle]'} [N]× account size · Open ${format.name} source ${index+1}`}
+                      onClick={() => setSource({ ...v, formatId: format.id })}
+                      aria-label={`${metricText(v.length_s, fixtures.queries.status)}s ${metricText(v.views, fixtures.queries.status)}K views ${fixtures.queries.status === "final" ? v.handle : "@[handle]"} [N]× account size · Open ${format.name} source ${index + 1}`}
                     >
                       <span className="thumbnail">
                         <Image
@@ -825,9 +1041,18 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
             ))}
           </div>
           <p className="overline">WHY MAHER PICKED IT</p>
-          <p>{fixtures.formats.output.formats.find(f=>f.id===source.formatId)?.why}</p>
+          <p>
+            {
+              fixtures.formats.output.formats.find(
+                (f) => f.id === source.formatId,
+              )?.why
+            }
+          </p>
           <p className="overline">FIRST 3 SECONDS</p>
-          <p>No opening frames or transcript have been captured for this source yet.</p>
+          <p>
+            No opening frames or transcript have been captured for this source
+            yet.
+          </p>
           <div className="chips">
             <Chip>Transcript: not captured</Chip>
             <Chip>Frames: not available</Chip>
@@ -837,7 +1062,12 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
               onClick={() => {
                 setRun((s) => ({
                   ...s,
-                  referenceIds: [...new Set([...s.referenceIds, `${source.formatId}:${source.id}`])],
+                  referenceIds: [
+                    ...new Set([
+                      ...s.referenceIds,
+                      `${source.formatId}:${source.id}`,
+                    ]),
+                  ],
                 }));
                 setSource(null);
               }}

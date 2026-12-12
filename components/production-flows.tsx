@@ -17,7 +17,7 @@ import {
   CreditMeter,
 } from "./ui";
 
-export function ScriptsFlow({ initial, navigate }: FlowProps) {
+export function ScriptsFlow({ initial, forced, navigate }: FlowProps) {
   const { run, setRun } = useRun();
   const [variant, setVariant] = useState(initial);
   const [tab, setTab] = useState(
@@ -37,6 +37,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
       !["writing", "maher-still-writing", "change-requested"].includes(variant)
     )
       return;
+    if (forced && variant === initial) return;
     const t = setTimeout(() => {
       setVariant("hooks-and-captions");
       if (variant === "change-requested")
@@ -45,7 +46,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
         );
     }, 1200);
     return () => clearTimeout(t);
-  }, [variant]);
+  }, [variant, forced, initial]);
   const hooks = fixtures.scripts.output.formats[0]?.hooks ?? [];
   return (
     <main className="app-content">
@@ -86,7 +87,11 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
                     ? id === "sara"
                       ? "Writing from the winning videos…"
                       : "Waiting for the saved draft…"
-                    : id==='maher'&&variant==='maher-still-writing'?'I am still writing the shot list. The test clip is not ready yet.':id==='maher'&&variant==='could-not-write'?'I could not finish the shot list. Your hooks and captions are kept.':message}
+                    : id === "maher" && variant === "maher-still-writing"
+                      ? "I am still writing the shot list. The test clip is not ready yet."
+                      : id === "maher" && variant === "could-not-write"
+                        ? "I could not finish the shot list. Your hooks and captions are kept."
+                        : message}
                 </p>
               </div>
             </div>
@@ -96,8 +101,27 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
               {text}
             </p>
           ))}
-          {variant==='change-requested'&&run.changes.length===0&&<p className="user-message">Example request: make Hook B shorter.</p>}
-          {run.referenceIds.length>0&&<div className="selected-sources"><p className="overline">YOUR SELECTED REFERENCES</p>{run.referenceIds.map(ref=>{const [format,id]=ref.split(':');return <p key={ref}>{fixtures.formats.output.formats.find(f=>f.id===format)?.name??'Saved source'} · {id??format}</p>;})}</div>}
+          {variant === "change-requested" && run.changes.length === 0 && (
+            <p className="user-message">
+              Example request: make Hook B shorter.
+            </p>
+          )}
+          {run.referenceIds.length > 0 && (
+            <div className="selected-sources">
+              <p className="overline">YOUR SELECTED REFERENCES</p>
+              {run.referenceIds.map((ref) => {
+                const [format, id] = ref.split(":");
+                return (
+                  <p key={ref}>
+                    {fixtures.formats.output.formats.find(
+                      (f) => f.id === format,
+                    )?.name ?? "Saved source"}{" "}
+                    · {id ?? format}
+                  </p>
+                );
+              })}
+            </div>
+          )}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -135,7 +159,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
                     id={`tab-${i}`}
                     role="tab"
                     aria-selected={tab === t}
-                    tabIndex={tab===t?0:-1}
+                    tabIndex={tab === t ? 0 : -1}
                     aria-controls="document-content"
                     className={`choice ${tab === t ? "selected" : ""}`}
                     onClick={() => setTab(t)}
@@ -162,7 +186,14 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
             <Chip>Version 1 · Draft</Chip>
           </div>
           {notice && <Banner title={notice} />}
-          {variant==='change-requested'&&<Banner title="Updating the saved draft"><p>Your request is in the chat. Example replay only; no new agent response is being generated.</p></Banner>}
+          {variant === "change-requested" && (
+            <Banner title="Updating the saved draft">
+              <p>
+                Your request is in the chat. Example replay only; no new agent
+                response is being generated.
+              </p>
+            </Banner>
+          )}
           <div
             id="document-content"
             role="tabpanel"
@@ -209,7 +240,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
               <div className="hook-list">
                 {hooks.map((hook, i) => (
                   <article
-                    className={`hook-card ${run.selectedHook === hook.id ? "chosen" : ""} ${variant==='change-requested'&&i===1?'updating':''}`}
+                    className={`hook-card ${run.selectedHook === hook.id ? "chosen" : ""} ${variant === "change-requested" && i === 1 ? "updating" : ""}`}
                     key={hook.id}
                   >
                     <div className="spread">
@@ -388,7 +419,12 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
             <div className="actions section-actions">
               <Button
                 onClick={() => navigate("review")}
-                disabled={['writing','maher-still-writing','could-not-write','change-requested'].includes(variant)}
+                disabled={[
+                  "writing",
+                  "maher-still-writing",
+                  "could-not-write",
+                  "change-requested",
+                ].includes(variant)}
               >
                 Make the test clip →
               </Button>
@@ -405,7 +441,12 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
 }
 
 const scoreLabels = fixtures.qc.output.scores;
-export function ReviewFlow({ initial, navigate }: FlowProps) {
+export function ReviewFlow({
+  initial,
+  forced,
+  navigate,
+  cap = false,
+}: FlowProps) {
   const { run, setRun } = useRun();
   const [variant, setVariant] = useState(initial);
   const [editing, setEditing] = useState(false);
@@ -416,7 +457,10 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
   const [notice, setNotice] = useState("");
   const player = useRef<HTMLVideoElement>(null);
   const exhausted =
-    initial === "credit-limit-reached" || !canGenerate(run.spent);
+    cap || initial === "credit-limit-reached" || !canGenerate(run.spent);
+  const spent = cap || initial === "credit-limit-reached" ? 700 : run.spent;
+  const deferred =
+    variant === "approved" && run.clipDisposition === "fix-in-edit";
   const version =
     variant === "generating-v2" || variant === "compare-v1-and-v2"
       ? "v2"
@@ -428,7 +472,7 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
     generation.status === "final" ? generation.output.clip : null;
   const generating = variant.startsWith("generating");
   useEffect(() => {
-    if (!generating) return;
+    if (!generating || (forced && variant === initial)) return;
     const t = setTimeout(
       () =>
         setVariant(
@@ -437,7 +481,7 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
       1500,
     );
     return () => clearTimeout(t);
-  }, [generating, variant]);
+  }, [generating, variant, forced, initial]);
   const generate = (v2 = false) => {
     const fixture = v2 ? fixtures.v2 : fixtures.v1;
     const estimate =
@@ -454,8 +498,19 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
     setRun((s) => ({
       ...s,
       clipVersion: chosen,
-      choices: { ...s.choices, mon: { ...s.choices.mon, clipApproved: !fix && (chosen==='v1'?fixtures.v1:fixtures.v2).status==='final' && !!(chosen==='v1'?fixtures.v1:fixtures.v2).output.clip } },
+      clipDisposition: fix ? "fix-in-edit" : "approved",
+      choices: {
+        ...s.choices,
+        mon: {
+          ...s.choices.mon,
+          clipApproved:
+            !fix &&
+            (chosen === "v1" ? fixtures.v1 : fixtures.v2).status === "final" &&
+            !!(chosen === "v1" ? fixtures.v1 : fixtures.v2).output.clip,
+        },
+      },
     }));
+    setNotice("");
     setVariant("approved");
   };
   const timestamp = (n: number) => `00:${n.toFixed(1).padStart(4, "0")}`;
@@ -463,17 +518,32 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
     <main className="app-content">
       <Title eyebrow="VIDEO REVIEW" title="Shot 3 · Overhead sauce pour">
         <p>
-          {variant === "ready-to-send"
-            ? "Maher wrote the prompt. Nothing is sent to Kling until you approve."
-            : variant === "revised-prompt"
-              ? "Maher rewrote the prompt. Check what changed before you spend credits."
-              : variant === "approved"
-                ? `Version ${run.clipVersion === "v1" ? "1" : "2"} approved`
-                : "Maher watched the clip frame by frame. Here is what he found."}
+          {generating
+            ? "Replaying the saved generation response. Nothing is sent to Kling."
+            : variant === "kling-did-not-return-a-clip"
+              ? "The saved attempt returned no clip. Your shot list and prompt are kept."
+              : variant === "ready-to-send"
+                ? "Maher wrote the prompt. Nothing is sent to Kling until you approve."
+                : variant === "revised-prompt"
+                  ? "Maher rewrote the prompt. Check what changed before you spend credits."
+                  : variant === "approved"
+                    ? deferred
+                      ? "Marked for editing. The clip is not approved."
+                      : `Version ${run.clipVersion === "v1" ? "1" : "2"} approved`
+                    : "Maher watched the clip frame by frame. Here is what he found."}
         </p>
       </Title>
       <div className="review-grid">
         <Panel className="player-panel">
+          {variant === "ready-to-send" && (
+            <>
+              <h2>No clip yet</h2>
+              <p>Kling 3.0 · 9:16 · 15 seconds</p>
+              <p className="helper">
+                From shot-list row 3 · overhead sauce pour
+              </p>
+            </>
+          )}
           <div className="chips">
             <Chip>Shot 3</Chip>
             <Chip tone="accent">{version}</Chip>
@@ -528,12 +598,26 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
               if (player.current) player.current.currentTime = n;
             }}
           />
+          <div className="timeline-notes" aria-label="Timed QC notes">
+            {fixtures.qc.output.notes.map((n, i) => (
+              <button
+                key={i}
+                aria-label={`QC note ${timestamp(n.t0)}`}
+                style={{ left: `${(n.t0 / 15) * 100}%` }}
+                onClick={() => {
+                  setPosition(n.t0);
+                  if (player.current) player.current.currentTime = n.t0;
+                }}
+              />
+            ))}
+          </div>
           <div className="spread small muted">
             <span>{timestamp(position)}</span>
             <span>00:15</span>
           </div>
         </Panel>
         <Panel className="review-document">
+          <CreditMeter spent={spent} />
           {notice && <Banner title={notice} />}
           {generating ? (
             <>
@@ -546,6 +630,12 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
               <p>
                 No live generation. The saved response will appear in a moment.
               </p>
+              <progress aria-label="Saved clip replay in progress" />
+              <p className="overline">SUBMITTED PROMPT · {version}</p>
+              <p className="prompt-copy">
+                {version === "v2" ? run.promptV2 : run.prompt}
+              </p>
+              {version === "v2" && <p>Version 1 is kept for comparison.</p>}
               <Skeleton lines={5} />
               <Button
                 tone="secondary"
@@ -568,11 +658,21 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
                   charged by this replay.
                 </p>
               </Banner>
+              <p className="overline">SUBMITTED PROMPT</p>
+              <p className="prompt-copy">{run.prompt}</p>
+              <p>Credits used for this attempt: [N]</p>
+              <p>Cause not confirmed.</p>
               <div className="actions">
                 <Button disabled={exhausted} onClick={() => generate()}>
                   Try again · about [N] credits
                 </Button>
-                <Button tone="secondary" onClick={() => navigate("approve")}>
+                <Button
+                  tone="secondary"
+                  onClick={() => {
+                    setRun((s) => ({ ...s, clipSkipped: true }));
+                    navigate("approve");
+                  }}
+                >
                   Continue without the clip
                 </Button>
               </div>
@@ -585,25 +685,64 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
                   it in the edit.
                 </p>
               </Banner>
+              <h2>Good start, but the steam fails</h2>
+              <div className="chips">
+                <p className="overline">MAHER&apos;S VERDICT</p>
+                <Chip tone="gold">Regenerate</Chip>
+              </div>
+              <p>{fixtures.qc.output.reason}</p>
+              <p className="overline">NOTES, WITH TIMES · EXAMPLE QC</p>
+              {fixtures.qc.output.notes.map((n, i) => (
+                <p key={i}>
+                  <Chip>{timestamp(n.t0)}</Chip> {n.kind}: {n.text}
+                </p>
+              ))}
               <div className="actions">
                 <Button disabled>Regenerate · about [N] credits</Button>
                 <Button tone="secondary" onClick={() => approve("v1", true)}>
                   Fix in edit
                 </Button>
                 <Button tone="secondary" onClick={() => approve("v1")}>
-                  Keep v1
+                  Approve anyway
                 </Button>
               </div>
             </>
           ) : variant === "approved" ? (
             <>
-              <p className="overline">APPROVED BY YOU</p>
-              <h2>Version {run.clipVersion === "v1" ? "1" : "2"} approved</h2>
-              <p>Maher&apos;s notes and the prompt are saved with the clip.</p>
+              <Banner
+                title={
+                  deferred ? "Fix in edit · not approved" : "Approved by you"
+                }
+              >
+                <p>
+                  {deferred
+                    ? "The current version and notes are kept for your editor. No clip approval was recorded."
+                    : "Your example-version choice is saved."}
+                </p>
+              </Banner>
+              <h2>
+                {deferred
+                  ? "Marked for editing"
+                  : `Version ${run.clipVersion === "v1" ? "1" : "2"} approved`}
+              </h2>
+              <p>
+                Maher&apos;s notes and the prompt are saved with your choice.
+              </p>
+              <div className="qc-notes">
+                {fixtures.qc.output.notes
+                  .filter((n) => run.clipVersion === "v1" || n.kind === "Minor")
+                  .map((n, i) => (
+                    <p key={i}>
+                      <Chip>{timestamp(n.t0)}</Chip> {n.text}
+                    </p>
+                  ))}
+              </div>
               <p className="helper">
-                {actualClip
-                  ? "Saved clip available."
-                  : "Example approval only. A real clip has not been captured."}
+                {deferred
+                  ? "Editing is deferred. No approval was recorded."
+                  : actualClip
+                    ? "Saved clip available."
+                    : "Example approval only. A real clip has not been captured."}
               </p>
               <div className="actions">
                 <Button onClick={() => navigate("approve")}>
@@ -627,11 +766,17 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
               </p>
               {variant === "revised-prompt" && (
                 <div className="prompt-diff">
+                  <div className="chips">
+                    <Chip>v1</Chip>
+                    <Chip tone="gold">v2 · revised</Chip>
+                  </div>
+                  <p className="overline">ADDED</p>
                   {fixtures.v2.output.diff?.added.map((line) => (
                     <p className="gold-text" key={line}>
                       + {line}
                     </p>
                   ))}
+                  <p className="overline">REMOVED</p>
                   {fixtures.v2.output.diff?.removed.map((line) => (
                     <p className="muted" key={line}>
                       − <del>{line}</del>
@@ -673,7 +818,8 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
                 </p>
               )}
               <div className="cost-check">
-                <p className="overline">MAHER SAYS</p>
+                <p className="overline">COST CHECK · MAHER SAYS</p>
+                <CreditMeter spent={spent} />
                 <p>
                   {variant === "revised-prompt"
                     ? "This regeneration uses about [N] credits. You would have about [N] of 700 left. After this there is room for [N] more."
@@ -724,15 +870,33 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
                 {[fixtures.v1, fixtures.v2].map((f, i) => (
                   <div key={i}>
                     <Chip tone={i ? "gold" : "neutral"}>Version {i + 1}</Chip>
-                    <Image
-                      src={f.output.poster}
-                      width={230}
-                      height={320}
-                      alt={`Version ${i + 1} example still, not a captured clip`}
-                    />
+                    {f.status === "final" && f.output.clip ? (
+                      <video
+                        src={f.output.clip}
+                        controls
+                        playsInline
+                        poster={f.output.poster}
+                      />
+                    ) : (
+                      <Image
+                        src={f.output.poster}
+                        width={230}
+                        height={320}
+                        alt={`Version ${i + 1} example still, not a captured clip`}
+                      />
+                    )}
+                    {fixtures.v2.output.comparison?.map((s) => (
+                      <p className="small" key={s.label}>
+                        {s.label}: {i ? s.v2 : s.v1} / 10 · example
+                      </p>
+                    ))}
                   </div>
                 ))}
               </div>
+              <p>
+                <Chip>00:11.0</Chip> <Chip>Minor</Chip> The plate edge is close
+                to the bottom caption area.
+              </p>
               <div className="actions">
                 <Button onClick={() => approve("v2")}>Approve v2</Button>
                 <Button tone="secondary" onClick={() => approve("v1")}>
@@ -827,15 +991,21 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
         "revised-prompt",
         "approved",
         "credit-limit-reached",
+        "generating-v1",
+        "generating-v2",
       ].includes(variant) && (
         <AgentState
           agent="maher"
           state={
-            variant === "approved"
-              ? "done"
-              : variant === "credit-limit-reached"
+            generating
+              ? "working"
+              : deferred
                 ? "paused"
-                : "needs-ok"
+                : variant === "approved"
+                  ? "done"
+                  : variant === "credit-limit-reached"
+                    ? "paused"
+                    : "needs-ok"
           }
         />
       )}

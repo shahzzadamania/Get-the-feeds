@@ -23,16 +23,26 @@ export function makeCsv(items: ExportItem[]) {
       .join("\r\n")
   );
 }
-export async function makePdf(items: ExportItem[]) {
-  const { PDFDocument, StandardFonts } = await import("pdf-lib");
+export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
+  const { PDFDocument } = await import("pdf-lib");
+  const { default: fontkit } = await import("@pdf-lib/fontkit");
   const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
   doc.setTitle("Approved week — Nothing was posted");
-  const font = await doc.embedFont(StandardFonts.Helvetica);
+  if (!fontBytes) {
+    const response = await fetch("/fonts/NotoSansArabic.ttf");
+    if (!response.ok)
+      throw new Error(
+        "PDF font unavailable; your CSV and approved week are kept.",
+      );
+    fontBytes = new Uint8Array(await response.arrayBuffer());
+  }
+  const font = await doc.embedFont(fontBytes, { subset: true });
   let page = doc.addPage([595, 842]);
   let y = 790;
-  // Never silently discard user text. Helvetica supports WinAnsi (including
-  // accented Latin); unsupported scripts reject the PDF and retain the CSV.
-  const clean = (s: string) => s.replace(/[\r\n\t]+/g, ' ');
+  // Embed the local OFL font: Latin accents and Arabic shaping are retained,
+  // without contacting a font CDN or stripping the owner's approved words.
+  const clean = (s: string) => s.replace(/[\r\n\t]+/g, " ");
   const line = (s: string, size = 12) => {
     if (y < 60) {
       page = doc.addPage([595, 842]);

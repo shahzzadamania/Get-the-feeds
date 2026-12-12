@@ -18,10 +18,10 @@ export const runSchema = z.object({
   choices: choicesSchema,
   savedChoices: choicesSchema.nullable(),
   clipVersion: z.enum(["v1", "v2"]).nullable(),
-  clipDisposition: z.enum(['approved','fix-in-edit']).nullable().default(null),
+  clipDisposition: z.enum(["approved", "fix-in-edit"]).nullable().default(null),
   clipSkipped: z.boolean().default(false),
   thinData: z.boolean().default(false),
-  searchScope: z.enum(['local','wider']).default('local'),
+  searchScope: z.enum(["local", "wider"]).default("local"),
   savedResults: z.boolean().default(false),
   referenceIds: z.array(z.string()),
   selectedHook: z.string().nullable(),
@@ -55,7 +55,7 @@ export function initialRun(): RunState {
     clipDisposition: null,
     clipSkipped: false,
     thinData: false,
-    searchScope: 'local',
+    searchScope: "local",
     savedResults: false,
     referenceIds: [],
     selectedHook: null,
@@ -93,7 +93,9 @@ export function scenarioChoices(variant: string) {
       if (choices[id]) choices[id].decision = "approved";
     });
     if (choices.wed) choices.wed.decision = "skipped";
-    if (choices.mon) choices.mon.clipApproved = fixtures.v1.status==='final' && !!fixtures.v1.output.clip;
+    if (choices.mon)
+      choices.mon.clipApproved =
+        fixtures.v1.status === "final" && !!fixtures.v1.output.clip;
   }
   if (variant === "all-skipped")
     Object.values(choices).forEach((c) => (c.decision = "skipped"));

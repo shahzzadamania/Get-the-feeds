@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PDFDocument } from "pdf-lib";
+import { readFile } from "node:fs/promises";
+const pdfFont = readFile(
+  new URL("../public/fonts/NotoSansArabic.ttf", import.meta.url),
+);
 import {
   fixtures,
   loadFixture,
@@ -16,6 +20,7 @@ import {
 } from "../lib/demo-state";
 import { makeCsv, makePdf, csvCell } from "../lib/export";
 import { screens, validVariant } from "../lib/config";
+import { replayStepStatus } from "../lib/replay";
 
 test("all saved fixtures satisfy the envelope; example metrics never appear as real counts", () => {
   assert.equal(Object.keys(fixtures).length, 12);
@@ -42,6 +47,10 @@ test("credit checks block the cap, excess estimates and invalid values", () => {
 test("run persistence retains decisions and edits; corrupt or old storage falls back safely", () => {
   const run = initialRun();
   run.step = 4;
+  run.spent = 700;
+  run.clipVersion = "v1";
+  run.clipDisposition = "fix-in-edit";
+  run.referenceIds = ["dish-reveal:video-1"];
   run.choices.mon = {
     decision: "approved",
     hook: "My edited hook",
@@ -51,6 +60,12 @@ test("run persistence retains decisions and edits; corrupt or old storage falls 
   assert.equal(restoreRun("{broken").step, 0);
   assert.equal(restoreRun(JSON.stringify({ ...run, version: 0 })).step, 0);
   assert.equal(restoreRun(JSON.stringify({ ...run, step: 99 })).step, 0);
+});
+test("recovery statuses retain skipped clips, stopped work and saved results instead of claiming success", () => {
+  assert.equal(replayStepStatus(5, 7, "all-done", true), "Skipped");
+  assert.equal(replayStepStatus(5, 5, "agent-failed"), "Failed");
+  assert.equal(replayStepStatus(4, 4, "stopped"), "Stopped");
+  assert.equal(replayStepStatus(0, 4, "working", false, true), "Saved results");
 });
 test("onboarding requires city, description and at least one channel", () => {
   const input = {
@@ -105,7 +120,7 @@ test("exports include only the supplied approved week, edited hooks and posting 
   assert.match(csv, /Edited, ""approved"" hook/);
   assert.match(csv, /Nothing was posted/);
   assert.ok(!csv.includes(fixtures.ranking.output.ideas[1].hook));
-  const bytes = await makePdf(items);
+  const bytes = await makePdf(items, await pdfFont);
   assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), "%PDF-");
   const pdf = await PDFDocument.load(bytes);
   assert.equal(pdf.getPageCount(), 1);
@@ -117,9 +132,16 @@ test("CSV sanitises spreadsheet formulas and preserves line breaks inside quoted
   assert.equal(csvCell("a\nb"), '"a\nb"');
 });
 
-test('unsupported PDF scripts fail visibly instead of removing approved text; CSV keeps Unicode', async()=>{
-  const items=[{...fixtures.ranking.output.ideas[0],hook:'فطور رائع',clipApproved:false}];
-  await assert.rejects(()=>makePdf(items),/WinAnsi cannot encode/);
-  assert.ok(makeCsv(items).includes('فطور رائع'));
-  await assert.doesNotReject(()=>makePdf([{...items[0],hook:'Café déjà vu — approved'}]));
+test("PDF embeds a Unicode font for Arabic and accented hooks; CSV keeps the same text", async () => {
+  const items = [
+    {
+      ...fixtures.ranking.output.ideas[0],
+      hook: "فطور رائع · Café déjà vu — approved",
+      clipApproved: false,
+    },
+  ];
+  const bytes = await makePdf(items, await pdfFont);
+  const pdf = await PDFDocument.load(bytes);
+  assert.equal(pdf.getPageCount(), 1);
+  assert.ok(makeCsv(items).includes(items[0].hook));
 });

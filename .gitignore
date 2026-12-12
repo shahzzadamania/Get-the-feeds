@@ -8,3 +8,5 @@ test-results/
 playwright-report/
 .vercel/
 .DS_Store
+/public/sw.js
+/public/offline-manifest.json
