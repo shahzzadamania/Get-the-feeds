@@ -605,7 +605,8 @@ export function RunFlow({ initial, forced, navigate, speed, cap=false }: FlowPro
                 setStopOpen(false);
                 setPlaying(false);
                 setVariant("stopped");
-                setRun((s) => ({ ...s, running: false }));
+                setRun((s) => ({ ...s, step, running: false }));
+                navigate('run');
               }}
             >
               Stop run

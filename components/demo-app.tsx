@@ -90,7 +90,7 @@ export function DemoApp({ screen }: { screen: Screen }) {
           </Banner>
         )}
         {screen === "home" ? (
-          <Home />
+          <Home startHref={`/start?speed=${speed}${demo?'&demo=1':''}`} />
         ) : !ready ? (
           <main className="app-content">
             <p>Loading your saved run…</p>

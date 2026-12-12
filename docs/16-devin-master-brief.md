@@ -1,6 +1,6 @@
 # Master build brief: "Get the feeds" (Natashh AI team x Oriane)
 
-For: Devin. Repo: `shahzzadamania/Get-the-feeds` (public, currently docs and assets only, no app code).
+For: Devin. Repo: `shahzzadamania/Get-the-feeds` (public). **The Next.js app is scaffolded and the marketing landing page (the home route `/`) is already built as real code. Start from it: see section 7.0 and `docs/19-landing-page-build-notes.md`.**
 Status: draft v1, 2026-12-12. Written by the design side. Where something is not known or not decided, it says so. **Do not fill gaps with invented facts; ask.**
 
 ---
@@ -17,7 +17,7 @@ Status: draft v1, 2026-12-12. Written by the design side. Where something is not
 - You need **view access** to that file. If you cannot open it, stop and tell the owner. Do not guess the visuals.
 - Every frame ID is in section 7. Build each frame as a state of its screen.
 
-**Priority order if time runs out:** Home -> S1 -> S2 -> S3 -> S6 -> S5 -> S4 -> S7. (S3 and S6 carry the sponsor evidence and the human-approval moment.)
+**Priority order if time runs out:** Home (**done, in `src/`**) -> S1 -> S2 -> S3 -> S6 -> S5 -> S4 -> S7. (S3 and S6 carry the sponsor evidence and the human-approval moment.)
 
 **What "done" means:** a presenter can walk Home -> S1 -> ... -> S7 on a laptop or projector with no network, and can jump to any designed state (including failures) with a demo control. See the acceptance checklist in section 14.
 
@@ -53,33 +53,39 @@ Rishi is **not** in this product (his tasks moved to Maher). Do not use his imag
 
 ## 2. Tech stack and architecture
 
-**Recommended (change only if you have a strong reason, and say so):**
-- Next.js (App Router) + TypeScript + Tailwind CSS v4. Deploy target: Vercel.
+**Already set up in the repo (do not re-scaffold; change only with a strong reason, and say so):**
+- Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4, installed and building (`npm install`, `npm run dev`, `npm run build`). Deploy target: Vercel. `package.json`, `tsconfig.json` (path alias `@/*` -> `src/*`), `next.config.ts`, `postcss.config.mjs` and `src/app/globals.css` (imports `design/tailwind-theme.css`) exist.
 - No database, no auth, no API routes needed. All data is static JSON imported at build time.
 - Client-side state for the demo run (React context or Zustand), persisted to `localStorage` so "leave and return" works.
-- Fonts: **Space Grotesk** (titles) and **Instrument Sans** (body) via `next/font/google`. Not bundled in the repo.
+- Fonts: **Space Grotesk** (titles) and **Instrument Sans** (body) via `next/font/google`, already wired in `src/app/layout.tsx` (CSS variables `--font-space-grotesk`, `--font-instrument-sans`). The first dev or build needs network access to Google Fonts.
 - Icons: draw from the Natashh set where possible; Lucide is acceptable as a stand-in, but see the "play icon" note in section 4.
 - Testing: Playwright smoke test for the happy path + each failure path; `axe-core` accessibility scan in CI (see section 12).
 
-**Suggested folder layout**
+**Folder layout (the app lives under `src/`; items marked DONE exist now)**
 ```
-app/
-  page.tsx                  # Marketing home
-  start/page.tsx            # S1
+src/app/
+  layout.tsx                # DONE fonts + metadata
+  globals.css               # DONE tokens import, .theme-light (cream panels), focus ring, reduced motion
+  page.tsx                  # DONE Marketing home = the landing page (route "/")
+  start/page.tsx            # PLACEHOLDER for S1 (every "Try the preview" CTA links here): replace it
   run/page.tsx              # S2
   videos/page.tsx           # S3
   scripts/page.tsx          # S4
   review/page.tsx           # S5
   approve/page.tsx          # S6
   week/page.tsx             # S7
-components/                 # see section 4
-fixtures/                   # saved responses (see section 9)
-lib/
+src/components/
+  ui/                       # DONE Logo, Button (ButtonLink/ButtonPreview), Chip, AgentAvatar: reuse and extend these
+  landing/                  # DONE Nav, Hero, HeroVideo, Proof, HowItWorks, Team, YouApprove, FinalCta, Footer, Glows
+  ...                       # everything else from section 4
+src/fixtures/               # saved responses (see section 9)
+src/lib/
   demo-state.ts             # run state machine + persistence
   fixtures.ts               # typed loaders + zod schemas
   credits.ts                # ledger + cap logic
 public/agents/              # 36 webp images (already in repo)
-public/video/               # hero video (copy from hero-video/)
+public/landing/             # DONE assets the landing page uses (SVGs, portraits, glows, hero photo)
+public/video/hero.mp4       # DONE the hero video (v3 cut)
 design/tailwind-theme.css   # tokens (already in repo)
 ```
 
@@ -220,7 +226,8 @@ S7 Week and export
 
 For every screen: layout, states with Figma node IDs, copy, behaviour, data. **Copy is draft; nobody has approved it.** All copy below is what the Figma frames show; use it verbatim unless the owner changes it. Read exact spacing and sizes from the Figma frame.
 
-### 7.0 Marketing home (frame `13651:7734`, 1440 x 3405)
+### 7.0 Marketing home (frame `13651:7734`, 1440 x 3405): **ALREADY BUILT, extend, do not rebuild**
+**Built in `src/app/page.tsx` and `src/components/landing/*`; it is the app's home route `/` and the first thing a visitor sees.** Build notes, deviations from Figma, what was checked and what was not: [`docs/19-landing-page-build-notes.md`](19-landing-page-build-notes.md). Your jobs here: (a) keep it as the front door; (b) point its CTAs at the real S1 at `/start` (replace the placeholder page, keep the route); (c) reuse `src/components/ui/*` and the `.theme-light` class for the app screens; (d) do the open checks listed in the notes (axe scan, keyboard, reduced motion, Safari/Firefox, Lighthouse, mobile fallback). Do not restyle it without telling the owner. The spec below is what it was built from.
 Sections: nav, hero, proof stats, "How it works" (cream panel), team, "You approve" (cream panel), final CTA banner (cream, with agents), footer.
 - Chip `For restaurants and cafés`. Headline "Know what works on Instagram and TikTok." / "Post your version this week." Body: "Four AI agents study the videos winning in your sector, write the scripts, direct the shots and plan your week. You approve every video before it goes anywhere." Buttons: `Try the preview` (primary), `See a sample week →` (secondary). Trust row: "Built from real top videos" / "You approve every video" / "Nothing posted without your yes".
 - **Hero visual:** the silent 1:1 hero video (section 10) in a card of about 564 x 560. Hero card caption: "Sample week · Café in Dubai" / "Maher studied [N] top videos · 7 ideas ready for your yes".
@@ -484,9 +491,9 @@ Live Oriane/Kling/Claude calls; auth/accounts/payments; real posting; mobile lay
 ## 14. Build plan and acceptance
 
 **Milestones**
-1. Scaffold (Next.js + TS + Tailwind v4 + tokens + fonts), app shell with header chips, run store, demo controls, fixture loaders and seed example fixtures, credit ledger. Deploy a preview to Vercel.
+1. **Scaffold and landing page are DONE** (Next.js + TS + Tailwind v4 + tokens + fonts + the home page). Remaining: app shell with header chips, run store, demo controls, fixture loaders and seed example fixtures, credit ledger. Deploy a preview to Vercel (the landing page should be live first).
 2. Components from section 4.4 with a simple `/dev/components` page showing every state.
-3. Home page (with hero video).
+3. Home page: **done**. Verify it on the Vercel preview (hero video, fonts, anchors), then link its CTAs to S1.
 4. S1 -> S2 -> S3 (P0 path).
 5. S6 -> S7 (approve and export), then S5, then S4.
 6. Failure and edge states, accessibility pass (axe + manual keyboard), Playwright tests, README for running locally and deploying.
@@ -536,6 +543,10 @@ Live Oriane/Kling/Claude calls; auth/accounts/payments; real posting; mobile lay
 | `docs/13-agent-state-mascots.md` | Mascot placement and proportions. |
 | `docs/14-hero-video-qc-and-cut.md` | Hero video generation log, QC notes, supers copy. |
 | `docs/15-devin-build-brief.md` | Earlier short brief (this file supersedes it). |
+| `docs/19-landing-page-build-notes.md` | **The built landing page**: what is where, deviations from Figma, what was verified and what was not. |
+| `src/` | **The app.** `src/app/page.tsx` is the landing page (done); `src/app/start/page.tsx` is a placeholder for S1. |
+| `public/landing/`, `public/video/hero.mp4` | Assets the landing page uses. |
+| `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs` | Next.js 16 + Tailwind v4 project files. |
 | `fixtures/README.md` | Saved-response contract. |
 | `design/screens/` | 57 WebP renders of every Figma frame with node ids (visual reference; Figma still wins). |
 | `docs/17-s6-s7-copy-and-build.md` | S6 and S7 notes (copied from sections 7.6 and 7.7). |
