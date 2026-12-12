@@ -20,6 +20,7 @@ import {
 } from "../lib/demo-state";
 import { makeCsv, makePdf, csvCell } from "../lib/export";
 import { screens, validVariant } from "../lib/config";
+import { pdfTextRuns } from "../lib/pdf-text";
 import { replayStepStatus } from "../lib/replay";
 
 test("all saved fixtures satisfy the envelope; example metrics never appear as real counts", () => {
@@ -130,6 +131,15 @@ test("CSV sanitises spreadsheet formulas and preserves line breaks inside quoted
   assert.equal(csvCell("=1+2"), '"\'=1+2"');
   assert.equal(csvCell("  @SUM(A1)"), '"\'  @SUM(A1)"');
   assert.equal(csvCell("a\nb"), '"a\nb"');
+});
+
+test("RTL paragraph punctuation is visually ordered beside the Latin phrase", () => {
+  const runs = pdfTextRuns("فطور رائع · Café?!", (text) => text.length);
+  const punctuation = runs.find((run) => run.text === "!?");
+  const latin = runs.find((run) => run.text === "Café");
+  assert.ok(punctuation);
+  assert.ok(latin);
+  assert.equal(punctuation.x + 2, latin.x);
 });
 
 test("PDF retains Arabic and accented phrases in either base direction; CSV keeps exact hooks", async () => {

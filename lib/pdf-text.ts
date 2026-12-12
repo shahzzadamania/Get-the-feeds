@@ -1,6 +1,6 @@
 import bidiFactory from "bidi-js";
 const bidi = bidiFactory();
-/** Keep logical reading order in the stream, but position each directional run visually. */
+/** Position directional runs in visual order; let fontkit shape right-to-left scripts. */
 export function pdfTextRuns(text: string, width: (text: string) => number) {
   if (!text) return [];
   const embedding = bidi.getEmbeddingLevels(text);
@@ -14,8 +14,18 @@ export function pdfTextRuns(text: string, width: (text: string) => number) {
       embedding.levels[end] === embedding.levels[start]
     )
       end++;
+    const logical = text.slice(start, end);
+    // Fontkit reverses Arabic/Hebrew itself, but treats standalone punctuation as LTR.
+    const neutralRtl =
+      embedding.levels[start] & 1 &&
+      !/[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(logical);
     runs.push({
-      text: text.slice(start, end),
+      text: neutralRtl
+        ? Array.from(logical)
+            .reverse()
+            .map((char) => bidi.getMirroredCharacter(char) ?? char)
+            .join("")
+        : logical,
       x: 0,
       rank: Math.min(
         ...Array.from(
