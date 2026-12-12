@@ -630,8 +630,8 @@ export function RunFlow({ initial, forced, navigate, speed }: FlowProps) {
 export function VideosFlow({ initial, navigate }: FlowProps) {
   const { run, setRun } = useRun();
   const [variant, setVariant] = useState(initial);
-  const [source, setSource] = useState<Video | null>(
-    initial === "source-video-open" ? videos[0] : null,
+  const [source, setSource] = useState<(Video & {formatId:string}) | null>(
+    initial === "source-video-open" ? {...videos[0],formatId:fixtures.formats.output.formats[0].id} : null,
   );
   const [channel, setChannel] = useState("All");
   useEffect(() => {
@@ -747,7 +747,7 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
                     <button
                       className="video-card"
                       key={`${v.id}-${index}`}
-                      onClick={() => setSource(v)}
+                      onClick={() => setSource({...v,formatId:format.id})}
                       aria-label={`Open ${format.name} source ${index + 1}`}
                     >
                       <span className="thumbnail">
@@ -831,9 +831,9 @@ export function VideosFlow({ initial, navigate }: FlowProps) {
             ))}
           </div>
           <p className="overline">WHY MAHER PICKED IT</p>
-          <p>{fixtures.formats.output.formats[0]?.why}</p>
+          <p>{fixtures.formats.output.formats.find(f=>f.id===source.formatId)?.why}</p>
           <p className="overline">FIRST 3 SECONDS</p>
-          <p>{fixtures.report.output.hookTypes[0]}</p>
+          <p>No opening frames or transcript have been captured for this source yet.</p>
           <div className="chips">
             <Chip>Transcript: not captured</Chip>
             <Chip>Frames: not available</Chip>
