@@ -12,18 +12,30 @@
     "S7"
   ],
   "skills": [
-    "growth-strategy-orchestrator"
+    "growth-strategy-orchestrator",
+    "oriane-pattern-research"
   ],
-  "connections": [],
-  "env_var_names": [],
+  "connections": [
+    {
+      "name": "oriane",
+      "kind": "MCP over HTTP",
+      "auth": "Bearer token from MCP_ORIANE_API_KEY",
+      "in_hermes_config": true,
+      "tested_by_me": false,
+      "added": "2026-12-12"
+    }
+  ],
+  "env_var_names": [
+    "MCP_ORIANE_API_KEY"
+  ],
   "gaps": [
-    "Her Hermes profile has no Oriane skill, no Oriane key and no MCP servers, so she cannot run the Oriane searches the plan gives her. Today Maher oriane-pattern-research does that step.",
-    "Her one skill plans, sequences and reviews SMB growth work across agents; it does not search videos."
+    "Equipped on 2026-12-12: Oriane skill, Oriane MCP entry and the key (copied from Maher's profile). Hermes lists the skill; the Oriane connection itself was NOT called or tested.",
+    "Her older skill (growth-strategy-orchestrator) plans work across agents; it is unchanged."
   ],
   "fixtures_produced": [
     "01-oriane-queries.json (shared with Maher)",
     "03-formats.json",
     "11-weekly-plan.json"
   ],
-  "status": "definition copied from Hermes; not run end to end for this app"
+  "status": "equipped for the Oriane search step; not run end to end for this app"
 }

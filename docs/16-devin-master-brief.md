@@ -440,10 +440,10 @@ type Fixture<T> = {
 ---
 
 ## 10. Hero video (marketing home)
-- Files: `hero-video/hero_cut_v2_supers.mp4` (with on-screen text) and `hero_rough_cut_v1.mp4` (no text); nine source clips in `hero-video/clips/`. Copy the chosen file into `public/video/`.
-- **Spec:** silent, 1:1, 1080x1080, 26.96 s, 24 fps, h264, 12 MB. Shown in the hero card (about 564 x 560 px).
+- Files: **`hero-video/hero_cut_v3_intro.mp4` is the current cut** (intro scene introducing the four agents, then on-screen text); `hero_cut_v2_supers.mp4` is the same without the intro; `hero_rough_cut_v1.mp4` has no text; nine source clips in `hero-video/clips/`. Copy the chosen file into `public/video/`.
+- **Spec (v3):** silent, 1:1, 1080x1080, 29.71 s, 24 fps, h264, 12 MB. (v2 is 26.96 s.) Shown in the hero card (about 564 x 560 px).
 - **Behaviour:** autoplay, muted, loop, `playsinline`, `preload="metadata"`; a poster frame (extract one, e.g. shot 9); reduced-motion fallback = static poster; pause when off-screen. It is a rough cut: there is no loop blend, so a hard cut from the last frame to the first is expected until a loop is made.
-- **Story (supers):** Find (Nora scans, Ronnie sorts) -> Understand (Maher analyses, Adam picks winners) -> Create (Sara hooks, Maher storyboards, you edit the prompt) -> Ship (Kling makes it, you approve, you post it, brand close "Natashh. Your AI team. Supervised by humans."). Full table in `docs/14-hero-video-qc-and-cut.md`.
+- **Story (supers):** Intro ("Meet your AI team": Nora, Maher, Sara, Adam with one-line roles) -> Hook ("Stop guessing what to post") -> Find (Nora scans, Ronnie sorts) -> Understand (Maher analyses, Adam picks winners) -> Create (Sara hooks, Maher storyboards, you edit the prompt) -> Ship (Kling makes it, you approve, you post it, brand close "Natashh. Your AI team. Supervised by humans."). Full table in `docs/14-hero-video-qc-and-cut.md`.
 - **The views ticker in the last 3 seconds is a scripted count captioned "Illustrative count". It is not data.** Do not present it as live or real.
 - **Known video flaws:** supers use Arial Bold stand-ins (not the brand fonts); a few overlaps; shot 4 has tiny garbled text on card thumbnails; not QC-approved by Maher; supers are unchecked at 564 px (sublines shrink to about 16 px).
 - Open: shot 2 credits Ronnie but the product plan gives compiling to Nora.
@@ -554,6 +554,6 @@ Where this brief and a Figma frame disagree, **Figma wins for visuals; this brie
 
 - The agents' definitions are in `agents/<name>/` (SOUL, skills, `agent.json`). **The app does not run them.** It plays `fixtures/`. Do not build agent calls, an Oriane client or a Higgsfield client into the demo.
 - Which agent produces which fixture is in each `agent.json` (`fixtures_produced`) and in `fixtures/README.md`. Use it to pick the right mascot and label on each screen.
-- **Known gap to respect on screen:** Nora's profile has no Oriane skill or key, Sara has no short-form skill, and Adam has no ranking skill (see `docs/18`). Until the owner decides, label outputs by the agent that actually produced the file, and keep the `Example text and frame` chip while a fixture is `example`.
+- **Agents were equipped on 2026-12-12** (Nora: Oriane skill and connection; Sara: short-form hooks; Adam: a new draft ranking skill; see `docs/18`). None of it has been run end to end. Label outputs by the agent that actually produced the file, and keep the `Example text and frame` chip while a fixture is `example`.
 - Secrets: only names appear in the repo (`.env.example`). Never commit a key. Higgsfield uses OAuth in the MCP client and needs no key in the app.
 - `design/screens/` has renders of every state, so you can compare your build without Figma access. Figma wins on any difference.

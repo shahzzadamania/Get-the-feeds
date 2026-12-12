@@ -11,15 +11,17 @@
   "skills": [
     "grounded-citations",
     "humanizer",
-    "seo-content-writer"
+    "seo-content-writer",
+    "shortform-hooks"
   ],
   "connections": [],
   "env_var_names": [],
   "gaps": [
-    "Her skills are long-form and SEO writing. She has no short-form hook or script skill; Maher shortform-hooks is the closest."
+    "Equipped on 2026-12-12 with shortform-hooks (copied from Maher; a single file with no dependencies). Hermes lists it; not run for this app.",
+    "Her other skills are long-form and SEO writing."
   ],
   "fixtures_produced": [
     "04-scripts.json"
   ],
-  "status": "definition copied from Hermes; not run end to end for this app"
+  "status": "equipped for short-form hooks; not run end to end for this app"
 }

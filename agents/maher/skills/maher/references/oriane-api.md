@@ -4,7 +4,7 @@
 - MCP endpoint: `https://connect.oriane.xyz/mcp`, Bearer key in the `Authorization` header.
 - REST base: `https://connect.oriane.xyz`, same auth.
 - Key lives in `$HERMES_HOME/.env` as `MCP_ORIANE_API_KEY`; the MCP config references `${MCP_ORIANE_API_KEY}`. Never paste the key into a skill, a report, or memory.
-- Wallet: `GET /rest/wallet` → allowance balance and renewal. Check it before planning a large pull; the allowance is per workspace.
+- Wallet: `GET /rest/wallet` -> allowance balance and renewal. Check it before planning a large pull; the allowance is per workspace.
 
 ## Cost model — plan every call around it
 | Projection | Credits per returned row | What you get |

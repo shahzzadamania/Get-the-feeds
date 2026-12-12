@@ -10,15 +10,17 @@
     "S6"
   ],
   "skills": [
-    "local-paid-media"
+    "local-paid-media",
+    "outlier-ranking"
   ],
   "connections": [],
   "env_var_names": [],
   "gaps": [
-    "His one skill is local paid media. Nothing in his profile does outlier or account-size ranking, and he has no Oriane access."
+    "Equipped on 2026-12-12 with outlier-ranking, a NEW skill written for this app (v0.1.0). It is a draft and has never been run on real data.",
+    "He has no Oriane key on purpose: he ranks from the saved results passed to him. If a number is missing he must ask for it."
   ],
   "fixtures_produced": [
     "10-ranking.json"
   ],
-  "status": "definition copied from Hermes; not run end to end for this app"
+  "status": "equipped with a draft ranking skill; not run end to end for this app"
 }
