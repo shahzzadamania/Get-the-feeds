@@ -1,9 +1,18 @@
 # Get-the-feeds
 Hackathon project: Natashh's AI agent team turns Instagram and TikTok trend data (Oriane) into a week of approved short-video content for a restaurant or café.
 
-**Status: design, docs, agent definitions and screen exports only. No app code yet.** The app is meant to be built from the Figma screens and the brief below, running entirely from saved responses.
+**Status: the Next.js app is scaffolded and the marketing landing page is built (it is the home route `/`).** Screens S1 to S7 are designed in Figma but not built yet; `/start` is a placeholder for S1. The app runs entirely from saved responses.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000, the landing page
+npm run build    # production build
+```
+
+First build/dev run needs network access to Google Fonts (Space Grotesk, Instrument Sans).
 
 ## Start here
+0. **Devin: the landing page already exists.** Build the app around it, do not rebuild it. Read [`docs/19-landing-page-build-notes.md`](docs/19-landing-page-build-notes.md) first, then open `src/app/page.tsx`.
 1. [`docs/16-devin-master-brief.md`](docs/16-devin-master-brief.md) is the **master build brief**: every screen and state with Figma frame IDs and copy, design tokens, fixtures, rules and an acceptance checklist. (`docs/15-devin-build-brief.md` is the earlier short version.)
 2. [`fixtures/README.md`](fixtures/README.md) is the saved-response contract. **Most fixtures are not captured yet**, so show labelled placeholders, never invented numbers.
 3. [`design/tailwind-theme.css`](design/tailwind-theme.css) holds the Natashh design tokens as a Tailwind v4 theme.
@@ -11,6 +20,7 @@ Hackathon project: Natashh's AI agent team turns Instagram and TikTok trend data
 ## What is in the repo
 | Path | What |
 |---|---|
+| `src/`, `public/landing/`, `public/video/` | **The app.** Landing page built (`src/app/page.tsx`, `src/components/landing/*`, shared UI in `src/components/ui/*`); `src/app/start/page.tsx` is a placeholder for S1 |
 | `docs/` | Plan, Mobbin research, flow, per-screen copy and build notes (S1 to S7), agent skills and connections, hero video brief and QC notes, build brief |
 | `public/agents/` | Agent images (Nora, Maher, Sara, Adam, Ronnie, Aladdin) in six states each, 640 px wide webp |
 | `design/` | Tailwind theme with the Natashh tokens |
@@ -21,8 +31,8 @@ Hackathon project: Natashh's AI agent team turns Instagram and TikTok trend data
 
 ## Things to know
 - **Design source of truth is Figma**, not this repo. Screen frames are listed with node IDs in the build brief.
-- **Fonts:** Space Grotesk (titles) and Instrument Sans (body), not bundled. The hero video's on-screen text uses Arial Bold stand-ins.
+- **Fonts:** Space Grotesk (titles) and Instrument Sans (body), loaded with `next/font/google`. The hero video's on-screen text uses Arial Bold stand-ins.
 - **Hero video** is a rough cut: the views ticker is a scripted count labelled "Illustrative count", there is no loop point, and it is 12 MB.
 - **Agents are definitions, not running services.** The app plays saved responses and never calls an agent. Secrets are not in the repo; `.env.example` lists variable names only.
-- **Not done:** mobile layouts, accessibility review, Figma prototype links, real Oriane and Kling captures.
+- **Not done:** screens S1 to S7 as code, mobile layouts, accessibility review, Figma prototype links, real Oriane and Kling captures.
 - Mobbin reference screenshots are not included. The research doc links to the Mobbin pages.
