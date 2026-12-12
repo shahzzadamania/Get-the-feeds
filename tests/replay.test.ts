@@ -142,6 +142,22 @@ test("PDF punctuation follows the same LTR paragraph direction as the editor", (
   assert.ok(latin);
 });
 
+test("Wrapped PDF continuation retains the original paragraph isolate direction", () => {
+  const paragraph = "Heading \u2067" + "فطور رائع ".repeat(25) + "Café?!\u2069";
+  const start = paragraph.indexOf("Café");
+  const runs = pdfTextRuns(
+    paragraph,
+    (text) => text.replace(/\p{Bidi_Control}/gu, "").length,
+    start,
+    paragraph.length,
+  );
+  const visual = runs
+    .sort((a, b) => a.x - b.x)
+    .map((run) => run.text.replace(/\p{Bidi_Control}/gu, ""))
+    .join("");
+  assert.equal(visual, "!?Café");
+});
+
 test("PDF retains Arabic and accented phrases in either base direction; CSV keeps exact hooks", async () => {
   const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
   for (const hook of [

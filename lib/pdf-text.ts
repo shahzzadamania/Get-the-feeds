@@ -1,19 +1,27 @@
 import bidiFactory from "bidi-js";
 const bidi = bidiFactory();
 /** Position directional runs in visual order; let fontkit shape right-to-left scripts. */
-export function pdfTextRuns(text: string, width: (text: string) => number) {
-  if (!text) return [];
+export function pdfTextRuns(
+  text: string,
+  width: (text: string) => number,
+  lineStart = 0,
+  lineEnd = text.length,
+) {
+  if (!text || lineEnd <= lineStart) return [];
   // Match the LTR document/editor paragraph direction, not the first character's script.
   const embedding = bidi.getEmbeddingLevels(text, "ltr");
-  const indices = bidi.getReorderedIndices(text, embedding);
+  // Resolve isolates/overrides on the complete paragraph, then reorder only this visual line.
+  const indices = bidi.getReorderedIndices(
+    text,
+    embedding,
+    lineStart,
+    lineEnd - 1,
+  );
   const rank = new Map(indices.map((index, position) => [index, position]));
   const runs: { text: string; x: number; rank: number }[] = [];
-  for (let start = 0; start < text.length; ) {
+  for (let start = lineStart; start < lineEnd; ) {
     let end = start + 1;
-    while (
-      end < text.length &&
-      embedding.levels[end] === embedding.levels[start]
-    )
+    while (end < lineEnd && embedding.levels[end] === embedding.levels[start])
       end++;
     const logical = text.slice(start, end);
     // Fontkit reorders RTL script runs but does not apply Unicode bracket mirroring.

@@ -8,7 +8,12 @@ declare module "bidi-js" {
       text: string,
       explicitDirection?: "ltr" | "rtl",
     ): Embedding;
-    getReorderedIndices(text: string, embedding: Embedding): number[];
+    getReorderedIndices(
+      text: string,
+      embedding: Embedding,
+      start?: number,
+      end?: number,
+    ): number[];
     getMirroredCharacter(character: string): string | null;
   };
 }

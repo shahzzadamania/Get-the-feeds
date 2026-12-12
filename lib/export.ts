@@ -94,12 +94,17 @@ export async function makePdf(
   // Embed the local OFL font: Latin accents and Arabic shaping are retained,
   // without contacting a font CDN or stripping the owner's approved words.
   const clean = (s: string) => s.normalize("NFC").replace(/[\r\n\t]+/g, " ");
-  const line = (s: string, size = 12) => {
+  const line = (s: string, size = 12, range?: [number, number]) => {
     if (y < 60) {
       page = doc.addPage([595, 842]);
       y = 790;
     }
-    for (const run of pdfTextRuns(clean(s), (text) => width(text, size))) {
+    for (const run of pdfTextRuns(
+      clean(s),
+      (text) => width(text, size),
+      range?.[0],
+      range?.[1],
+    )) {
       let x = 48 + run.x;
       for (const part of fontRuns(run.text)) {
         page.drawText(part.text, {
@@ -119,21 +124,24 @@ export async function makePdf(
   y -= 16;
   for (const item of items) {
     line(`${item.day} ${item.time} - ${item.format}`, 16);
-    const words = clean(item.hook).split(/\s+/);
-    let text = "";
-    for (const word of words) {
+    const paragraph = clean(item.hook).trim().replace(/\s+/g, " ");
+    let start = 0,
+      end = 0;
+    for (const word of paragraph.matchAll(/\S+/g)) {
+      const nextEnd = word.index + word[0].length;
       if (
-        pdfTextRuns(text + word, (s) => width(s, 12)).reduce(
+        end > start &&
+        pdfTextRuns(paragraph, (s) => width(s, 12), start, nextEnd).reduce(
           (total, run) => total + width(run.text, 12),
           0,
         ) > 490
       ) {
-        line(text);
-        text = "";
+        line(paragraph, 12, [start, end]);
+        start = word.index;
       }
-      text += word + " ";
+      end = nextEnd;
     }
-    if (text) line(text);
+    if (end > start) line(paragraph, 12, [start, end]);
     line(item.clipApproved ? "Clip approved" : "No clip yet", 10);
     y -= 16;
   }
