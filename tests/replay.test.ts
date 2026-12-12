@@ -150,6 +150,8 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
     "فطور رائع · Café déjà vu · a\u0328 e\u0301",
     "فطور رائع · Café déjà vu · o\u0302\u0301",
     "فطور رائع · Café déjà vu · Café؟ · pố‑déjeuner",
+    "\u2067فطور رائع\u2069 · \u2066Café déjà vu\u2069",
+    "\u200Fفطور رائع\u200E · Café déjà vu",
   ]) {
     const items = [
       {

@@ -65,7 +65,10 @@ export async function makePdf(
       ? [font, latinFont]
       : [latinFont, font];
     const parts: { text: string; font: typeof font }[] = [];
-    for (const { segment } of segmenter.segment(text)) {
+    // Bidi controls affect pdfTextRuns' embedding, but have no painted glyph or width.
+    for (const { segment } of segmenter.segment(
+      text.replace(/\p{Bidi_Control}/gu, ""),
+    )) {
       const chosen = preferred.find((f) =>
         Array.from(segment).every((char) =>
           coverage.get(f)!.has(char.codePointAt(0)!),
