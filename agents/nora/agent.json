@@ -1,0 +1,29 @@
+{
+  "id": "nora",
+  "display_name": "Nora",
+  "hermes_profile": "~/.hermes/profiles/nora",
+  "portraits": "public/agents/nora-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "Finds what is winning on Instagram and TikTok (Oriane searches) and writes the weekly brief",
+  "screens": [
+    "S1",
+    "S2",
+    "S3",
+    "S6",
+    "S7"
+  ],
+  "skills": [
+    "growth-strategy-orchestrator"
+  ],
+  "connections": [],
+  "env_var_names": [],
+  "gaps": [
+    "Her Hermes profile has no Oriane skill, no Oriane key and no MCP servers, so she cannot run the Oriane searches the plan gives her. Today Maher oriane-pattern-research does that step.",
+    "Her one skill plans, sequences and reviews SMB growth work across agents; it does not search videos."
+  ],
+  "fixtures_produced": [
+    "01-oriane-queries.json (shared with Maher)",
+    "03-formats.json",
+    "11-weekly-plan.json"
+  ],
+  "status": "definition copied from Hermes; not run end to end for this app"
+}

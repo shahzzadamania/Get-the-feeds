@@ -1,0 +1,23 @@
+{
+  "id": "ronnie",
+  "display_name": "Ronnie",
+  "hermes_profile": "~/.hermes/profiles/ronnie",
+  "portraits": "public/agents/ronnie-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "Optional local Dubai angle; appears in the hero video",
+  "screens": [
+    "hero video"
+  ],
+  "skills": [
+    "creative",
+    "local-growth-operator",
+    "research",
+    "web"
+  ],
+  "connections": [],
+  "env_var_names": [],
+  "gaps": [
+    "Not part of the core demo flow."
+  ],
+  "fixtures_produced": [],
+  "status": "definition copied from Hermes; not run end to end for this app"
+}

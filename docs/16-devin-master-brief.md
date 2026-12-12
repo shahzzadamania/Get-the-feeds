@@ -537,8 +537,23 @@ Live Oriane/Kling/Claude calls; auth/accounts/payments; real posting; mobile lay
 | `docs/14-hero-video-qc-and-cut.md` | Hero video generation log, QC notes, supers copy. |
 | `docs/15-devin-build-brief.md` | Earlier short brief (this file supersedes it). |
 | `fixtures/README.md` | Saved-response contract. |
+| `design/screens/` | 57 WebP renders of every Figma frame with node ids (visual reference; Figma still wins). |
+| `docs/17-s6-s7-copy-and-build.md` | S6 and S7 notes (copied from sections 7.6 and 7.7). |
+| `docs/18-agents-skills-and-connections.md` | Where the agent files live, each agent's skills and connections, and the gaps. |
+| `agents/` | Sanitised snapshot of the six agent profiles (SOUL, skills, manifest). Definitions only; the app never calls them. |
+| `.env.example` | The only env var names the app might read. No values. Demo needs none. |
 | `design/tailwind-theme.css` | Natashh tokens. |
 | `public/agents/` | 36 agent images. |
 | `hero-video/` | Hero cuts, clips, ffmpeg filter graphs. |
 
 Where this brief and a Figma frame disagree, **Figma wins for visuals; this brief wins for behaviour and honesty rules.** Flag every disagreement.
+
+---
+
+## 17. Agent files, skills and connections (added after the first push)
+
+- The agents' definitions are in `agents/<name>/` (SOUL, skills, `agent.json`). **The app does not run them.** It plays `fixtures/`. Do not build agent calls, an Oriane client or a Higgsfield client into the demo.
+- Which agent produces which fixture is in each `agent.json` (`fixtures_produced`) and in `fixtures/README.md`. Use it to pick the right mascot and label on each screen.
+- **Known gap to respect on screen:** Nora's profile has no Oriane skill or key, Sara has no short-form skill, and Adam has no ranking skill (see `docs/18`). Until the owner decides, label outputs by the agent that actually produced the file, and keep the `Example text and frame` chip while a fixture is `example`.
+- Secrets: only names appear in the repo (`.env.example`). Never commit a key. Higgsfield uses OAuth in the MCP client and needs no key in the app.
+- `design/screens/` has renders of every state, so you can compare your build without Figma access. Figma wins on any difference.

@@ -1,0 +1,24 @@
+{
+  "id": "adam",
+  "display_name": "Adam",
+  "hermes_profile": "~/.hermes/profiles/adam",
+  "portraits": "public/agents/adam-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "Ranks the ideas and compares the account against outlier creators, normalised for account size",
+  "screens": [
+    "S2",
+    "S3",
+    "S6"
+  ],
+  "skills": [
+    "local-paid-media"
+  ],
+  "connections": [],
+  "env_var_names": [],
+  "gaps": [
+    "His one skill is local paid media. Nothing in his profile does outlier or account-size ranking, and he has no Oriane access."
+  ],
+  "fixtures_produced": [
+    "10-ranking.json"
+  ],
+  "status": "definition copied from Hermes; not run end to end for this app"
+}

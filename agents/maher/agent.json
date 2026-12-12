@@ -1,0 +1,64 @@
+{
+  "id": "maher",
+  "display_name": "Maher",
+  "hermes_profile": "~/.hermes/profiles/maher",
+  "portraits": "public/agents/maher-<state>.webp (idle, working, needs-ok, blocked, paused, done)",
+  "role_in_plan": "Analyses the winning videos, writes the shot list and visual direction, sends Kling 3.0 prompts to Higgsfield, and QCs every clip frame by frame",
+  "screens": [
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "skills": [
+    "brand-memory",
+    "brief-intake",
+    "clip-qc",
+    "competitor-teardown",
+    "composio-connections",
+    "cost-governance",
+    "creative-direction",
+    "edit-assembly",
+    "generation-handoff",
+    "maher",
+    "mena-localisation",
+    "oriane-pattern-research",
+    "platform-specs",
+    "rights-and-compliance",
+    "shortform-hooks"
+  ],
+  "connections": [
+    {
+      "name": "oriane",
+      "kind": "MCP over HTTP",
+      "auth": "Bearer token from MCP_ORIANE_API_KEY",
+      "in_hermes_config": true,
+      "tested_by_me": false
+    },
+    {
+      "name": "higgsfield",
+      "kind": "MCP over HTTP",
+      "auth": "OAuth (no key in the app)",
+      "in_hermes_config": true,
+      "tool_whitelist": true,
+      "tested_by_me": false
+    }
+  ],
+  "env_var_names": [
+    "MCP_ORIANE_API_KEY"
+  ],
+  "gaps": [
+    "His config also lists figma, figma-remote and gtm MCP servers. The app does not need them and they are not wired here.",
+    "Owner note says Higgsfield is connected through Composio; the config shows a direct Higgsfield MCP entry plus a composio-connections audit skill. Which path is live was not verified."
+  ],
+  "fixtures_produced": [
+    "01-oriane-queries.json (shared with Nora)",
+    "02-pattern-report.json",
+    "05-shotlist-and-bible.json",
+    "06-kling-handoff.json",
+    "07-generation-v1.json",
+    "08-qc-report-v1.json",
+    "09-generation-v2.json"
+  ],
+  "status": "definition copied from Hermes; not run end to end for this app"
+}

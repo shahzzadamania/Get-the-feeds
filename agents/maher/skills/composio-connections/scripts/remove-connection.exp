@@ -1,0 +1,21 @@
+#!/usr/bin/expect -f
+# Remove one Composio connection non-interactively.
+# Usage: ./remove-connection.exp <word_id|alias|toolkit-slug|ca_id>
+# The CLI's confirmation is a TUI prompt that ignores piped stdin, so it must
+# run under a pty. `y` confirms the Yes/No select and Enter is unnecessary.
+set id [lindex $argv 0]
+if {$id eq ""} {
+    puts "usage: remove-connection.exp <account-selector>"
+    exit 2
+}
+set timeout 40
+log_user 1
+spawn composio connections remove $id
+# 4s: absorbs the CLI update-check banner plus prompt render. Do not shorten.
+sleep 4
+send "y"
+expect {
+    "Removed" { puts "\nOK removed $id"; exit 0 }
+    eof       { puts "\nEOF after send on $id (check with connections list)"; exit 0 }
+    timeout   { puts "\nTIMEOUT after send on $id"; exit 1 }
+}
