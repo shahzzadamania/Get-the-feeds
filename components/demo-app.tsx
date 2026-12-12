@@ -53,12 +53,8 @@ export function DemoApp({ screen }: { screen: Screen }) {
   );
   const initial =
     forced ??
-    (screen === "run" && run.step > 0
-      ? run.running
-        ? "welcome-back"
-        : run.step === 7
-          ? "all-done"
-          : "stopped"
+    (screen === "run"
+      ? run.step===7 ? 'all-done' : run.running ? run.step>0 ? 'welcome-back' : 'starting' : 'stopped'
       : screen === "start" && run.onboarding.city && run.onboarding.description
         ? "default"
         : defaults[screen]);
