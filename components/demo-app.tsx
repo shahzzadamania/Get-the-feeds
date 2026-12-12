@@ -92,7 +92,7 @@ export function DemoApp({ screen }: { screen: Screen }) {
             <p>Loading your saved run…</p>
           </main>
         ) : Flow ? (
-          <Flow key={`${screen}-${forced ?? "normal"}`} {...props} />
+          <Flow key={`${screen}-${forced ?? "normal"}-${params.get('reset')??''}`} {...props} />
         ) : null}
       </div>
       <DemoControls screen={screen} speed={speed} setSpeed={setSpeed} />

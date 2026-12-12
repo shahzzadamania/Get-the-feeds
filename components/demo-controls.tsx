@@ -85,7 +85,7 @@ export function DemoControls({
         tone="secondary"
         onClick={() => {
           setRun(initialRun());
-          router.push("/start?demo=1&state=first-visit");
+            router.push(`/start?demo=1&state=first-visit&reset=${Date.now()}`);
         }}
       >
         Reset saved run
