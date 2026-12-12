@@ -96,7 +96,8 @@ export function StartFlow({ initial, forced, navigate }: FlowProps) {
       );
       return;
     }
-    setRun((s) => ({ ...s, onboarding: form, step: 0, running: true }));
+    // A new brief starts a new replay, not the previous business's approvals.
+    setRun((s) => ({ ...initialRun(), spent:s.spent, onboarding: form, running: true }));
     setVariant("submitting");
   };
   useEffect(() => {
