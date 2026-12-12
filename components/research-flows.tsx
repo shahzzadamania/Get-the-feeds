@@ -385,9 +385,8 @@ export function RunFlow({
       : run.step,
   );
   const [expanded, setExpanded] = useState(initial === "step-open" ? 3 : -1);
-  const [playing, setPlaying] = useState(
-    (!forced && run.running) || initial === "oriane-unreachable",
-  );
+  // Presenter previews must never restart or overwrite a previously saved run.
+  const [playing, setPlaying] = useState(!forced && run.running);
   const limited = cap || run.spent >= 700;
   const skipped = run.clipSkipped || limited;
   const [notice, setNotice] = useState("");
