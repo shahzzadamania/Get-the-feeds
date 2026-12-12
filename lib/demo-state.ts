@@ -83,7 +83,7 @@ export function scenarioChoices(variant: string) {
       if (choices[id]) choices[id].decision = "approved";
     });
     if (choices.wed) choices.wed.decision = "skipped";
-    if (choices.mon) choices.mon.clipApproved = true;
+    if (choices.mon) choices.mon.clipApproved = fixtures.v1.status==='final' && !!fixtures.v1.output.clip;
   }
   if (variant === "all-skipped")
     Object.values(choices).forEach((c) => (c.decision = "skipped"));

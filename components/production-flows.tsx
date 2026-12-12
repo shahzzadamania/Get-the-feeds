@@ -448,7 +448,7 @@ export function ReviewFlow({ initial, navigate }: FlowProps) {
     setRun((s) => ({
       ...s,
       clipVersion: chosen,
-      choices: { ...s.choices, mon: { ...s.choices.mon, clipApproved: !fix } },
+      choices: { ...s.choices, mon: { ...s.choices.mon, clipApproved: !fix && (chosen==='v1'?fixtures.v1:fixtures.v2).status==='final' && !!(chosen==='v1'?fixtures.v1:fixtures.v2).output.clip } },
     }));
     setVariant("approved");
   };
