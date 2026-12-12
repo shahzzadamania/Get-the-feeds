@@ -13,7 +13,7 @@ const trust = [
 export function Hero() {
   return (
     <section className="flex flex-col items-center gap-16 px-6 pt-8 pb-24 lg:flex-row lg:px-24">
-      <div className="flex w-full flex-col items-start gap-8 lg:w-[620px] lg:shrink-0">
+      <div className="flex w-full max-w-[620px] flex-col items-start gap-8 lg:min-w-0 lg:flex-1">
         <Chip text="For restaurants and cafés" />
         <h1 className="font-display text-[44px] leading-[1.05] font-medium tracking-[-1.5px] lg:text-[60px] lg:leading-[60px] lg:tracking-[-1.8px]">
           <span className="block text-fg">
@@ -59,7 +59,7 @@ export function Hero() {
         DEVIATION FROM FIGMA: in Figma the "Sample week" caption card overlays the bottom of the photo.
         Over the video it hid the Find / Understand / Create / Ship tracker, so the caption sits below the card instead.
       */}
-      <div className="flex w-full max-w-[564px] shrink-0 flex-col gap-4 lg:w-[564px]">
+      <div className="flex w-full max-w-[564px] flex-col gap-4 lg:min-w-0 lg:flex-1">
         <HeroVideo />
         <div className="flex items-center gap-4 overflow-clip rounded-lg border border-line bg-surface py-4 pl-4">
           <AgentAvatar agent="Maher" />

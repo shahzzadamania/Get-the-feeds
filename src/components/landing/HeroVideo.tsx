@@ -46,7 +46,7 @@ export function HeroVideo() {
 
   return (
     <>
-      <div className="relative aspect-square w-full overflow-clip rounded-xl lg:h-[560px]">
+      <div className="relative aspect-square w-full overflow-clip rounded-xl">
         <Image
           src="/landing/hero-sample-week.png"
           alt="A shawarma plate with hummus and rice, a sample café dish"
