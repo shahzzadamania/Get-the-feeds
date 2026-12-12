@@ -582,8 +582,8 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
           {variant === "export-failed" && (
             <Banner title="We could not make your files" error>
               <p>
-                Your week is saved. The PDF font supports Latin text; other
-                scripts can be downloaded losslessly as CSV.
+                Your week is saved. PDF export is unavailable; download the CSV
+                to keep your exact text.
               </p>
               <Button onClick={exportWeek}>Try again</Button>
               <Button
