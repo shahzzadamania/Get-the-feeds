@@ -576,9 +576,10 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
             </Banner>
           )}
           {variant === "export-failed" && (
-            <Banner title="We could not make your files" error>
-              <p>Your week is saved. Try again in a moment.</p>
-              <Button onClick={exportWeek}>Try again</Button>
+        <Banner title="We could not make your files" error>
+          <p>Your week is saved. The PDF font supports Latin text; other scripts can be downloaded losslessly as CSV.</p>
+          <Button onClick={exportWeek}>Try again</Button>
+          <Button tone="secondary" onClick={()=>downloadFile(csv,'text/csv;charset=utf-8','natashh-week-nothing-posted.csv')}>Download CSV instead</Button>
             </Banner>
           )}
           <div className="day-grid">

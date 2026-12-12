@@ -30,12 +30,9 @@ export async function makePdf(items: ExportItem[]) {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   let page = doc.addPage([595, 842]);
   let y = 790;
-  const clean = (s: string) =>
-    s
-      .normalize("NFKD")
-      .replace(/[–—]/g, "-")
-      .replace(/[’‘]/g, "'")
-      .replace(/[^\x20-\x7e]/g, "");
+  // Never silently discard user text. Helvetica supports WinAnsi (including
+  // accented Latin); unsupported scripts reject the PDF and retain the CSV.
+  const clean = (s: string) => s.replace(/[\r\n\t]+/g, ' ');
   const line = (s: string, size = 12) => {
     if (y < 60) {
       page = doc.addPage([595, 842]);

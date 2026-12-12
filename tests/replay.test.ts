@@ -116,3 +116,10 @@ test("CSV sanitises spreadsheet formulas and preserves line breaks inside quoted
   assert.equal(csvCell("  @SUM(A1)"), '"\'  @SUM(A1)"');
   assert.equal(csvCell("a\nb"), '"a\nb"');
 });
+
+test('unsupported PDF scripts fail visibly instead of removing approved text; CSV keeps Unicode', async()=>{
+  const items=[{...fixtures.ranking.output.ideas[0],hook:'فطور رائع',clipApproved:false}];
+  await assert.rejects(()=>makePdf(items),/WinAnsi cannot encode/);
+  assert.ok(makeCsv(items).includes('فطور رائع'));
+  await assert.doesNotReject(()=>makePdf([{...items[0],hook:'Café déjà vu — approved'}]));
+});
