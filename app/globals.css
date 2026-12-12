@@ -1898,6 +1898,16 @@
     aspect-ratio: 9 / 16;
     height: auto;
   }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  @media (max-width: 960px) {
+    .video-grid {
+      grid-template-columns: repeat(5, 140px);
+      overflow-x: auto;
+    }
+  }
   .loading-format {
     min-height: 330px;
   }
