@@ -47,7 +47,7 @@ export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
   let y = 790;
   // Embed the local OFL font: Latin accents and Arabic shaping are retained,
   // without contacting a font CDN or stripping the owner's approved words.
-  const clean = (s: string) => s.replace(/[\r\n\t]+/g, " ");
+  const clean = (s: string) => s.normalize("NFC").replace(/[\r\n\t]+/g, " ");
   const line = (s: string, size = 12) => {
     if (y < 60) {
       page = doc.addPage([595, 842]);

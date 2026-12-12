@@ -134,7 +134,11 @@ test("CSV sanitises spreadsheet formulas and preserves line breaks inside quoted
 
 test("PDF retains Arabic and accented phrases in either base direction; CSV keeps exact hooks", async () => {
   const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  for (const hook of ["فطور رائع · Café déjà vu", "Café déjà vu · فطور رائع"]) {
+  for (const hook of [
+    "فطور رائع · Café déjà vu",
+    "Café déjà vu · فطور رائع",
+    "فطور رائع · Café déjà vu · a\u0328 e\u0301",
+  ]) {
     const items = [
       {
         ...fixtures.ranking.output.ideas[0],
@@ -156,6 +160,7 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
       .join(" ");
     assert.ok(text.includes("فطور رائع"), text);
     assert.ok(text.includes("Café déjà vu"), text);
+    if (hook.includes("\u0328")) assert.ok(text.includes("ą é"), text);
     await parsed.destroy();
   }
 });
