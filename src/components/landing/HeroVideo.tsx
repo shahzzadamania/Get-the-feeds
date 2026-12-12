@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
  */
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [hasFrame, setHasFrame] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
 
@@ -30,7 +30,6 @@ export function HeroVideo() {
     if (!v) return;
     if (reduced || userPaused) {
       v.pause();
-      setPlaying(false);
       return;
     }
     const io = new IntersectionObserver(
@@ -58,7 +57,7 @@ export function HeroVideo() {
         {!reduced && (
           <video
             ref={ref}
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${hasFrame ? "opacity-100" : "opacity-0"}`}
             src="/video/hero.mp4"
             muted
             loop
@@ -66,8 +65,8 @@ export function HeroVideo() {
             autoPlay
             preload="metadata"
             aria-label="Silent preview: four AI agents turn top videos into a week of content"
-            onPlaying={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
+            onLoadStart={() => setHasFrame(false)}
+            onPlaying={() => setHasFrame(true)}
           />
         )}
       </div>
