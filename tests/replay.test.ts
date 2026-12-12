@@ -179,3 +179,29 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
     await parsed.destroy();
   }
 });
+
+test("Font shaping keeps brackets paired around Latin phrases in RTL hooks", async () => {
+  const { default: fontkit } = await import("@pdf-lib/fontkit");
+  const arabic = fontkit.create(await pdfFont);
+  const latin = fontkit.create(await latinPdfFont);
+  for (const pair of [
+    ["(", ")"],
+    ["[", "]"],
+  ]) {
+    const runs = pdfTextRuns(
+      `فطور ${pair[0]}Café${pair[1]}`,
+      (text) => text.length,
+    );
+    const visual = runs
+      .sort((a, b) => a.x - b.x)
+      .map((run) =>
+        (/\p{Script=Arabic}/u.test(run.text) ? arabic : latin)
+          .layout(run.text, { ccmp: false })
+          .glyphs.flatMap((glyph) => glyph.codePoints)
+          .map((cp) => String.fromCodePoint(cp))
+          .join(""),
+      )
+      .join("");
+    assert.ok(visual.includes(`${pair[0]}Café${pair[1]}`), visual);
+  }
+});

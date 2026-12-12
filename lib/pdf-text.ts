@@ -15,17 +15,18 @@ export function pdfTextRuns(text: string, width: (text: string) => number) {
     )
       end++;
     const logical = text.slice(start, end);
-    // Fontkit reverses Arabic/Hebrew itself, but treats standalone punctuation as LTR.
+    // Fontkit reorders RTL script runs but does not apply Unicode bracket mirroring.
+    const rtl = Boolean(embedding.levels[start] & 1);
+    const mirrored = rtl
+      ? Array.from(logical)
+          .map((char) => bidi.getMirroredCharacter(char) ?? char)
+          .join("")
+      : logical;
+    // Standalone punctuation is shaped LTR, so also order those glyphs visually here.
     const neutralRtl =
-      embedding.levels[start] & 1 &&
-      !/[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(logical);
+      rtl && !/[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(logical);
     runs.push({
-      text: neutralRtl
-        ? Array.from(logical)
-            .reverse()
-            .map((char) => bidi.getMirroredCharacter(char) ?? char)
-            .join("")
-        : logical,
+      text: neutralRtl ? Array.from(mirrored).reverse().join("") : mirrored,
       x: 0,
       rank: Math.min(
         ...Array.from(
