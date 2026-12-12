@@ -586,7 +586,8 @@ progress::-moz-progress-bar {
   border-color: var(--color-gold);
 }
 .step-list li.waiting {
-  opacity: 0.55;
+  background: var(--color-surface);
+  border-style: dashed;
 }
 .step-button {
   display: flex;
@@ -722,18 +723,19 @@ progress::-moz-progress-bar {
   justify-content: center;
 }
 dialog {
+  margin: auto;
+  inset: 0;
   color: var(--color-fg);
   background: var(--color-surface);
   border: 1px solid var(--color-line-strong);
   padding: 32px;
   border-radius: var(--radius-lg);
-  max-width: 600px;
+  max-width: 520px;
   width: calc(100% - 48px);
   max-height: calc(100dvh - 48px);
 }
 dialog::backdrop {
   background: #0e0e0ecc;
-  backdrop-filter: blur(4px);
 }
 .dialog-top {
   display: flex;
@@ -900,12 +902,13 @@ td {
   color: var(--color-fg-secondary);
 }
 .palette {
-  display: flex;
+  display: grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap: 16px;
 }
 .palette > div {
   border: 1px dashed var(--color-line-strong);
-  width: 96px;
+  min-width: 0;
   height: 64px;
   border-radius: var(--radius-sm);
   display: grid;
@@ -1096,7 +1099,8 @@ meter::-webkit-meter-even-less-good-value {
   border-color: var(--color-gold);
 }
 .approval-item.skipped {
-  opacity: 0.6;
+  border-style: dashed;
+  background: var(--color-surface);
 }
 .day-label {
   flex: 0 0 64px;

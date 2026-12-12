@@ -43,22 +43,26 @@ export function DemoApp({ screen }: { screen: Screen }) {
     return [700, 7000, 90000].includes(n) ? n : 90000;
   });
   const demo = params.get("demo") === "1";
+  const cap = forced === 'credit-limit-reached' || params.get('cap')==='700';
   const navigate = useCallback(
     (next: Screen) => {
       router.push(
-        `${screens[next].path}${demo ? `?demo=1&speed=${speed}` : ""}`,
+        `${screens[next].path}?speed=${speed}${demo?'&demo=1':''}${cap?'&cap=700':''}`,
       );
     },
-    [router, demo, speed],
+    [router, demo, speed, cap],
   );
   const initial =
     forced ??
     (screen === "run"
       ? run.step===7 ? 'all-done' : run.running ? run.step>0 ? 'welcome-back' : 'starting' : 'stopped'
+      : screen==='review' ? run.clipDisposition ? 'approved' : cap||run.spent>=700 ? 'credit-limit-reached' : 'ready-to-send'
+      : screen==='videos' && run.thinData ? 'thin-data'
+      : screen === "start" && run.onboarding.sector!=='Restaurant or café' ? 'other-sector-selected'
       : screen === "start" && run.onboarding.city && run.onboarding.description
         ? "default"
         : defaults[screen]);
-  const props: FlowProps = { initial, forced: !!forced, speed, navigate };
+  const props: FlowProps = { initial, forced: !!forced, speed, navigate, cap };
   const Flow = screen === "home" ? null : flows[screen];
   return (
     <>
@@ -70,7 +74,7 @@ export function DemoApp({ screen }: { screen: Screen }) {
       >
         <div id="main-content" tabIndex={-1} />
         {screen !== "home" && (
-          <Header spent={forced === "credit-limit-reached" ? 700 : undefined} />
+          <Header spent={cap ? 700 : undefined} />
         )}
         <div aria-live="polite" className="sr-only">
           {ready

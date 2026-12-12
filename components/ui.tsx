@@ -51,7 +51,7 @@ export function Logo() {
         alt=""
         unoptimized
       />
-      <span>atashh</span>
+      <span aria-hidden="true">atashh</span>
     </Link>
   );
 }
@@ -79,13 +79,17 @@ export function Header({
         </>
       ) : (
         <div className="chips">
-          <Chip>Higgsfield credits {spent ?? run.spent} / 700</Chip>
+          <CreditMeter spent={spent ?? run.spent} />
+          {spent!==undefined&&<Chip>Demo · simulated cap</Chip>}
           {hasExamples && <Chip>Example text and frame</Chip>}
           <Chip tone="gold">Replaying a saved run</Chip>
         </div>
       )}
     </header>
   );
+}
+export function CreditMeter({spent}:{spent:number}) {
+  return <Chip tone={spent>=700?'gold':'neutral'}>Higgsfield credits {spent} / 700</Chip>;
 }
 export function Title({
   eyebrow,
@@ -233,6 +237,13 @@ export function Dialog({
       ref={ref}
       className={drawer ? "drawer" : "modal"}
       aria-labelledby="dialog-title"
+      onKeyDown={(e)=>{
+        if(e.key!=='Tab')return;
+        const focusable=Array.from(ref.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex="0"]')??[]).filter(el=>el.getClientRects().length>0);
+        const first=focusable[0],last=focusable.at(-1);
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last?.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first?.focus();}
+      }}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

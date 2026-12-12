@@ -14,6 +14,7 @@ import {
   Panel,
   Skeleton,
   Title,
+  CreditMeter,
 } from "./ui";
 
 export function ScriptsFlow({ initial, navigate }: FlowProps) {
@@ -85,7 +86,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
                     ? id === "sara"
                       ? "Writing from the winning videos…"
                       : "Waiting for the saved draft…"
-                    : message}
+                    : id==='maher'&&variant==='maher-still-writing'?'I am still writing the shot list. The test clip is not ready yet.':id==='maher'&&variant==='could-not-write'?'I could not finish the shot list. Your hooks and captions are kept.':message}
                 </p>
               </div>
             </div>
@@ -95,6 +96,8 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
               {text}
             </p>
           ))}
+          {variant==='change-requested'&&run.changes.length===0&&<p className="user-message">Example request: make Hook B shorter.</p>}
+          {run.referenceIds.length>0&&<div className="selected-sources"><p className="overline">YOUR SELECTED REFERENCES</p>{run.referenceIds.map(ref=>{const [format,id]=ref.split(':');return <p key={ref}>{fixtures.formats.output.formats.find(f=>f.id===format)?.name??'Saved source'} · {id??format}</p>;})}</div>}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -132,6 +135,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
                     id={`tab-${i}`}
                     role="tab"
                     aria-selected={tab === t}
+                    tabIndex={tab===t?0:-1}
                     aria-controls="document-content"
                     className={`choice ${tab === t ? "selected" : ""}`}
                     onClick={() => setTab(t)}
@@ -158,9 +162,11 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
             <Chip>Version 1 · Draft</Chip>
           </div>
           {notice && <Banner title={notice} />}
+          {variant==='change-requested'&&<Banner title="Updating the saved draft"><p>Your request is in the chat. Example replay only; no new agent response is being generated.</p></Banner>}
           <div
             id="document-content"
             role="tabpanel"
+            tabIndex={0}
             aria-labelledby={`tab-${["Hooks and captions", "Shot list", "Visual direction"].indexOf(tab)}`}
           >
             {variant === "could-not-write" ? (
@@ -203,7 +209,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
               <div className="hook-list">
                 {hooks.map((hook, i) => (
                   <article
-                    className={`hook-card ${run.selectedHook === hook.id ? "chosen" : ""}`}
+                    className={`hook-card ${run.selectedHook === hook.id ? "chosen" : ""} ${variant==='change-requested'&&i===1?'updating':''}`}
                     key={hook.id}
                   >
                     <div className="spread">
@@ -382,7 +388,7 @@ export function ScriptsFlow({ initial, navigate }: FlowProps) {
             <div className="actions section-actions">
               <Button
                 onClick={() => navigate("review")}
-                disabled={variant === "writing"}
+                disabled={['writing','maher-still-writing','could-not-write','change-requested'].includes(variant)}
               >
                 Make the test clip →
               </Button>

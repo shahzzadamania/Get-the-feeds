@@ -48,6 +48,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
   const pending = total - approved - skipped;
   const locked = variant === "saving";
   const update = (id: string, patch: Partial<Choices[string]>) => {
+    if(locked)return;
     const next = { ...choices, [id]: { ...choices[id], ...patch } };
     setChoices(next);
     setRun((s) => ({ ...s, choices: next }));
@@ -82,7 +83,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
         setNotice("Saved replacement idea ready.");
       } else {
         setNotice(
-          "No replacement idea has been captured yet. Your original idea is kept.",
+          "Demo state: no replacement is included in this saved run. Your original idea is kept; Restore returns it to the queue.",
         );
       }
       setSwapping(null);
@@ -139,7 +140,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
               tone="secondary"
               onClick={() => {
                 setNotice(
-                  "This saved run has one example week. Restore it to keep deciding; no new week is captured yet.",
+                  "Demo state: this saved run includes one example week, not a fresh set. Restore all to keep deciding; no live request was made.",
                 );
               }}
             >
@@ -182,6 +183,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
+                        if(locked)return;
                         if (hook.trim()) {
                           update(idea.id, { hook: hook.trim() });
                           setEditing(null);
@@ -192,6 +194,7 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
                       <textarea
                         id={`hook-${idea.id}`}
                         value={hook}
+                        disabled={locked}
                         onChange={(e) => setHook(e.target.value)}
                         autoFocus
                       />
@@ -199,12 +202,12 @@ export function ApprovalFlow({ initial, forced, navigate }: FlowProps) {
                         Sara rewrites the script to match your change.
                       </p>
                       <div className="actions">
-                        <Button type="submit" disabled={!hook.trim()}>
+                        <Button type="submit" disabled={locked||!hook.trim()}>
                           Save change
                         </Button>
                         <Button
                           tone="secondary"
-                          onClick={() => setEditing(null)}
+                          disabled={locked} onClick={() => setEditing(null)}
                         >
                           Cancel
                         </Button>
@@ -520,7 +523,7 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
         );
       } else {
         setNotice(
-          "No saved clips are captured for these ideas yet. Your approved week is kept.",
+          "Demo state: no clips are included for these ideas in the saved run. Your approved week is kept; Skip clips continues without them.",
         );
       }
       setWorking(false);
@@ -614,7 +617,7 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
               );
             })}
           </div>
-          <Panel className="export-panel">
+          {variant!=='export-ready'&&<Panel className="export-panel">
             <div>
               <h2>Take your week with you</h2>
               <p>
@@ -636,7 +639,7 @@ export function WeekFlow({ initial, forced, navigate }: FlowProps) {
                 Copy to my calendar
               </Button>
             </div>
-          </Panel>
+          </Panel>}
           {variant === "export-ready" && (
             <Panel className="downloads">
               <Banner title="Your files are ready">

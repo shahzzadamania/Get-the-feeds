@@ -12,6 +12,7 @@
     "creditsActual": "[N]",
     "clip": null,
     "poster": "/design/f62de3013c227fd0.png",
+    "comparison": [{"label":"AI artefacts (steam, hands)","v1":4,"v2":8},{"label":"Camera movement","v1":6,"v2":6}],
     "diff": {
       "added": [
         "Steam rises slowly and stays visible for the whole shot.",

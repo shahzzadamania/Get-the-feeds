@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { screens, type Screen } from "@/lib/config";
 import { initialRun } from "@/lib/demo-state";
@@ -18,6 +18,14 @@ export function DemoControls({
   const router = useRouter();
   const { setRun } = useRun();
   const [shown, setShown] = useState(params.get("demo") === "1");
+  const ref=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const root=document.documentElement;
+    if(!shown||!ref.current){root.style.removeProperty('--demo-height');return;}
+    const reserve=()=>root.style.setProperty('--demo-height',`${(ref.current?.getBoundingClientRect().height??0)+32}px`);
+    const observer=new ResizeObserver(reserve);observer.observe(ref.current);reserve();
+    return ()=>{observer.disconnect();root.style.removeProperty('--demo-height');};
+  },[shown]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (
@@ -39,7 +47,7 @@ export function DemoControls({
   const navigate = (s: Screen, state: string) =>
     router.push(`${screens[s].path}?demo=1&state=${state}&speed=${speed}`);
   return (
-    <aside className="demo-controls" aria-label="Demo controls">
+    <aside ref={ref} className="demo-controls" aria-label="Demo controls">
       <strong>Demo controls</strong>
       <label>
         Flow

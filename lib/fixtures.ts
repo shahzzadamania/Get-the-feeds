@@ -77,6 +77,7 @@ const generationSchema = z.object({
   clip: z.string().nullable(),
   poster: z.string(),
   diff: z.object({ added: ids, removed: ids }).optional(),
+  comparison: z.array(z.object({label:z.string(),v1:z.number(),v2:z.number()})).optional(),
 });
 export const fixtures = {
   onboarding: loadFixture(onboardingSchema, onboarding),
