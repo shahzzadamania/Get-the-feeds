@@ -3,7 +3,8 @@ const bidi = bidiFactory();
 /** Position directional runs in visual order; let fontkit shape right-to-left scripts. */
 export function pdfTextRuns(text: string, width: (text: string) => number) {
   if (!text) return [];
-  const embedding = bidi.getEmbeddingLevels(text);
+  // Match the LTR document/editor paragraph direction, not the first character's script.
+  const embedding = bidi.getEmbeddingLevels(text, "ltr");
   const indices = bidi.getReorderedIndices(text, embedding);
   const rank = new Map(indices.map((index, position) => [index, position]));
   const runs: { text: string; x: number; rank: number }[] = [];

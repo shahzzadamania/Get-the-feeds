@@ -4,7 +4,10 @@ declare module "bidi-js" {
     paragraphs: { start: number; end: number; level: number }[];
   };
   export default function bidiFactory(): {
-    getEmbeddingLevels(text: string): Embedding;
+    getEmbeddingLevels(
+      text: string,
+      explicitDirection?: "ltr" | "rtl",
+    ): Embedding;
     getReorderedIndices(text: string, embedding: Embedding): number[];
     getMirroredCharacter(character: string): string | null;
   };
