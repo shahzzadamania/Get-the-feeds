@@ -24,25 +24,42 @@ export function makeCsv(items: ExportItem[]) {
       .join("\r\n")
   );
 }
-export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
+export async function makePdf(
+  items: ExportItem[],
+  fontBytes?: Uint8Array,
+  latinFontBytes?: Uint8Array,
+) {
   const { PDFDocument } = await import("pdf-lib");
   const { default: fontkit } = await import("@pdf-lib/fontkit");
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   doc.setTitle("Approved week — Nothing was posted");
-  if (!fontBytes) {
-    const response = await fetch("/fonts/NotoSansArabic.ttf");
+  const localFont = async (path: string, bytes?: Uint8Array) => {
+    if (bytes) return bytes;
+    const response = await fetch(path);
     if (!response.ok)
       throw new Error(
         "PDF font unavailable; your CSV and approved week are kept.",
       );
-    fontBytes = new Uint8Array(await response.arrayBuffer());
-  }
+    return new Uint8Array(await response.arrayBuffer());
+  };
   // Keep precomposed Arabic glyphs: pdf-lib cannot position fontkit's separate dot marks.
-  const font = await doc.embedFont(fontBytes, {
-    subset: true,
-    features: { ccmp: false },
-  });
+  const font = await doc.embedFont(
+    await localFont("/fonts/NotoSansArabic.ttf", fontBytes),
+    {
+      subset: true,
+      features: { ccmp: false },
+    },
+  );
+  // Noto Sans Arabic lacks Vietnamese precomposed letters; the bundled Latin font covers them.
+  const latinFont = await doc.embedFont(
+    await localFont("/fonts/space-grotesk-400.ttf", latinFontBytes),
+    { subset: true },
+  );
+  const fontFor = (text: string) =>
+    /\p{Script=Arabic}/u.test(text) ? font : latinFont;
+  const width = (text: string, size: number) =>
+    fontFor(text).widthOfTextAtSize(text, size);
   let page = doc.addPage([595, 842]);
   let y = 790;
   // Embed the local OFL font: Latin accents and Arabic shaping are retained,
@@ -53,10 +70,13 @@ export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
       page = doc.addPage([595, 842]);
       y = 790;
     }
-    for (const run of pdfTextRuns(clean(s), (text) =>
-      font.widthOfTextAtSize(text, size),
-    ))
-      page.drawText(run.text, { x: 48 + run.x, y, size, font });
+    for (const run of pdfTextRuns(clean(s), (text) => width(text, size)))
+      page.drawText(run.text, {
+        x: 48 + run.x,
+        y,
+        size,
+        font: fontFor(run.text),
+      });
     y -= size + 10;
   };
   line("Your approved week", 24);
@@ -69,8 +89,8 @@ export async function makePdf(items: ExportItem[], fontBytes?: Uint8Array) {
     let text = "";
     for (const word of words) {
       if (
-        pdfTextRuns(text + word, (s) => font.widthOfTextAtSize(s, 12)).reduce(
-          (total, run) => total + font.widthOfTextAtSize(run.text, 12),
+        pdfTextRuns(text + word, (s) => width(s, 12)).reduce(
+          (total, run) => total + width(run.text, 12),
           0,
         ) > 490
       ) {

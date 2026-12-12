@@ -5,6 +5,9 @@ import { readFile } from "node:fs/promises";
 const pdfFont = readFile(
   new URL("../public/fonts/NotoSansArabic.ttf", import.meta.url),
 );
+const latinPdfFont = readFile(
+  new URL("../public/fonts/space-grotesk-400.ttf", import.meta.url),
+);
 import {
   fixtures,
   loadFixture,
@@ -121,7 +124,7 @@ test("exports include only the supplied approved week, edited hooks and posting 
   assert.match(csv, /Edited, ""approved"" hook/);
   assert.match(csv, /Nothing was posted/);
   assert.ok(!csv.includes(fixtures.ranking.output.ideas[1].hook));
-  const bytes = await makePdf(items, await pdfFont);
+  const bytes = await makePdf(items, await pdfFont, await latinPdfFont);
   assert.equal(new TextDecoder().decode(bytes.slice(0, 5)), "%PDF-");
   const pdf = await PDFDocument.load(bytes);
   assert.equal(pdf.getPageCount(), 1);
@@ -148,6 +151,7 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
     "فطور رائع · Café déjà vu",
     "Café déjà vu · فطور رائع",
     "فطور رائع · Café déjà vu · a\u0328 e\u0301",
+    "فطور رائع · Café déjà vu · o\u0302\u0301",
   ]) {
     const items = [
       {
@@ -156,7 +160,7 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
         clipApproved: false,
       },
     ];
-    const bytes = await makePdf(items, await pdfFont);
+    const bytes = await makePdf(items, await pdfFont, await latinPdfFont);
     const pdf = await PDFDocument.load(bytes);
     assert.equal(pdf.getPageCount(), 1);
     assert.ok(makeCsv(items).includes(items[0].hook));
@@ -171,6 +175,7 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
     assert.ok(text.includes("فطور رائع"), text);
     assert.ok(text.includes("Café déjà vu"), text);
     if (hook.includes("\u0328")) assert.ok(text.includes("ą é"), text);
+    if (hook.includes("\u0302")) assert.ok(text.includes("ố"), text);
     await parsed.destroy();
   }
 });
