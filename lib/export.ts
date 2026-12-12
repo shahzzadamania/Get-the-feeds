@@ -56,10 +56,36 @@ export async function makePdf(
     await localFont("/fonts/space-grotesk-400.ttf", latinFontBytes),
     { subset: true },
   );
-  const fontFor = (text: string) =>
-    /\p{Script=Arabic}/u.test(text) ? font : latinFont;
+  const coverage = new Map(
+    [font, latinFont].map((f) => [f, new Set(f.getCharacterSet())]),
+  );
+  const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  const fontRuns = (text: string) => {
+    const preferred = /\p{Script=Arabic}/u.test(text)
+      ? [font, latinFont]
+      : [latinFont, font];
+    const parts: { text: string; font: typeof font }[] = [];
+    for (const { segment } of segmenter.segment(text)) {
+      const chosen = preferred.find((f) =>
+        Array.from(segment).every((char) =>
+          coverage.get(f)!.has(char.codePointAt(0)!),
+        ),
+      );
+      if (!chosen)
+        throw new Error(
+          "A character is not covered by the bundled PDF fonts. Your exact text is kept in CSV.",
+        );
+      const previous = parts.at(-1);
+      if (previous?.font === chosen) previous.text += segment;
+      else parts.push({ text: segment, font: chosen });
+    }
+    return parts;
+  };
   const width = (text: string, size: number) =>
-    fontFor(text).widthOfTextAtSize(text, size);
+    fontRuns(text).reduce(
+      (total, part) => total + part.font.widthOfTextAtSize(part.text, size),
+      0,
+    );
   let page = doc.addPage([595, 842]);
   let y = 790;
   // Embed the local OFL font: Latin accents and Arabic shaping are retained,
@@ -70,13 +96,18 @@ export async function makePdf(
       page = doc.addPage([595, 842]);
       y = 790;
     }
-    for (const run of pdfTextRuns(clean(s), (text) => width(text, size)))
-      page.drawText(run.text, {
-        x: 48 + run.x,
-        y,
-        size,
-        font: fontFor(run.text),
-      });
+    for (const run of pdfTextRuns(clean(s), (text) => width(text, size))) {
+      let x = 48 + run.x;
+      for (const part of fontRuns(run.text)) {
+        page.drawText(part.text, {
+          x,
+          y,
+          size,
+          font: part.font,
+        });
+        x += part.font.widthOfTextAtSize(part.text, size);
+      }
+    }
     y -= size + 10;
   };
   line("Your approved week", 24);

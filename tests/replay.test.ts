@@ -149,6 +149,7 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
     "Café déjà vu · فطور رائع",
     "فطور رائع · Café déjà vu · a\u0328 e\u0301",
     "فطور رائع · Café déjà vu · o\u0302\u0301",
+    "فطور رائع · Café déjà vu · Café؟ · pố‑déjeuner",
   ]) {
     const items = [
       {
@@ -165,14 +166,20 @@ test("PDF retains Arabic and accented phrases in either base direction; CSV keep
       data: bytes.slice(),
       useSystemFonts: true,
     }).promise;
-    const content = await (await parsed.getPage(1)).getTextContent();
+    const content = await (
+      await parsed.getPage(1)
+    ).getTextContent({ disableNormalization: true });
     const text = content.items
       .map((item) => ("str" in item ? item.str : ""))
-      .join(" ");
+      .join("");
     assert.ok(text.includes("فطور رائع"), text);
     assert.ok(text.includes("Café déjà vu"), text);
     if (hook.includes("\u0328")) assert.ok(text.includes("ą é"), text);
     if (hook.includes("\u0302")) assert.ok(text.includes("ố"), text);
+    if (hook.includes("؟")) {
+      assert.ok(text.includes("؟"), text);
+      assert.ok(text.includes("pố‑déjeuner"), text);
+    }
     await parsed.destroy();
   }
 });
