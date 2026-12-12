@@ -1,6 +1,6 @@
 # Build brief for Devin: Natashh x Oriane hackathon app
 
-Status: **draft.** The design lives in Figma (file key `7oVD5QPlj46AxFd2AF37SG`), so Devin needs view access to that file before it starts. Everything else it needs is in this repo.
+Status: **superseded by `16-devin-master-brief.md`.** The design lives in Figma (file key `7oVD5QPlj46AxFd2AF37SG`), so Devin needs view access to that file before it starts. Everything else it needs is in this repo.
 
 ## 1. What to build
 A web app where a small food-and-drink business gets a week of approved, evidence-backed short-video content. AI agents scan Instagram/TikTok trends (via Oriane), study what is winning, write scripts and shot lists, generate and QC a test clip (Kling 3.0 via Higgsfield), and the user approves, edits or skips each idea.

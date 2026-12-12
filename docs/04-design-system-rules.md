@@ -1,3 +1,5 @@
+> **Superseded.** This was an earlier Tailwind-default plan. The app uses the Natashh tokens: see `design/tailwind-theme.css` and section 4 of `16-devin-master-brief.md`.
+
 # Design System Rules File (hackathon app)
 
 Base: **Tailwind CSS, default theme** (decided 2026-12-12). Source of truth: Tailwind's default theme variables and the components we build in code. System owner: you. Product context: `03-flow-and-screens-to-design.md`, section 1.

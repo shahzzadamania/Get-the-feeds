@@ -4,7 +4,7 @@ Hackathon project: Natashh's AI agent team turns Instagram and TikTok trend data
 **Status: design and docs only. No app code yet.** The app is meant to be built from the Figma screens and the brief below, running entirely from saved responses.
 
 ## Start here
-1. [`docs/15-devin-build-brief.md`](docs/15-devin-build-brief.md) is the build brief: screens, all Figma frame IDs, behaviour rules, data approach, and what is not done.
+1. [`docs/16-devin-master-brief.md`](docs/16-devin-master-brief.md) is the **master build brief**: every screen and state with Figma frame IDs and copy, design tokens, fixtures, rules and an acceptance checklist. (`docs/15-devin-build-brief.md` is the earlier short version.)
 2. [`fixtures/README.md`](fixtures/README.md) is the saved-response contract. **Most fixtures are not captured yet**, so show labelled placeholders, never invented numbers.
 3. [`design/tailwind-theme.css`](design/tailwind-theme.css) holds the Natashh design tokens as a Tailwind v4 theme.
 
