@@ -1,0 +1,96 @@
+/*
+  Natashh design tokens as a Tailwind CSS v4 theme.
+  Source: Figma file 7oVD5QPlj46AxFd2AF37SG, collections "Natashh · Primitives / Color / Space".
+  Every variable in Figma carries the matching name in its Web code syntax, so Dev Mode shows these names.
+  Generated 9 Dec 2026. Edit tokens in Figma first, then update this file.
+
+  Usage: @import "tailwindcss"; @import "./tailwind-theme.css";
+  Classes: bg-canvas, bg-raised, text-fg, text-fg-secondary, border-line, ring-focus,
+           p-4 (16px), gap-6 (24px), rounded-md (16px) …
+*/
+
+@theme {
+  /* Reset Tailwind's default colours and radii so only Natashh tokens exist. */
+  --color-*: initial;
+  --radius-*: initial;
+
+  /* Fonts (Atyp is a stand-in decision: Space Grotesk for display, Instrument Sans for text) */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing: Tailwind's default 4px step matches the Natashh scale exactly.
+     Use only: 1 (4) · 2 (8) · 3 (12) · 4 (16) · 6 (24) · 8 (32) · 12 (48) · 16 (64) · 24 (96) · 32 (128) */
+  --spacing: 4px;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-full: 999px;
+
+  /* Primitives */
+  --color-ink-950: #0e0e0e;
+  --color-ink-900: #161513;
+  --color-ink-800: #201f1c;
+  --color-ink-700: #2d2b27;
+  --color-cream-50: #fbf9f1;
+  --color-cream-100: #f6f3e6;
+  --color-cream-200: #f1edd9;
+  --color-cream-300: #e3dcc2;
+  --color-stone-300: #d3ccb8;
+  --color-stone-400: #b2aa94;
+  --color-stone-500: #8f8875;
+  --color-stone-600: #6b6556;
+  --color-stone-700: #4a463c;
+  --color-gold-100: #f8efcb;
+  --color-gold-200: #f3e3a5;
+  --color-gold-400: #ddbb5c;
+  --color-gold-500: #c49a2c;
+  --color-gold-700: #7c6418;
+  --color-gold-900: #4f4310;
+  --color-signal-200: #e4ccff;
+  --color-signal-300: #d4adff;
+  --color-signal-500: #a856ff;
+  --color-signal-700: #7a35c9;
+  --color-signal-800: #5c2696;
+  --color-status-positive: #5fb98a;
+  --color-status-negative: #f0644f;
+  --color-white: #ffffff;
+
+  /* Backgrounds (bg-*) */
+  --color-canvas: var(--color-ink-950);
+  --color-surface: var(--color-ink-900);
+  --color-raised: var(--color-ink-800);
+  --color-sunken: var(--color-ink-700);
+  --color-inverse: var(--color-cream-200);
+  --color-accent: var(--color-signal-500);
+  --color-accent-subtle: var(--color-signal-800);
+  --color-gold: var(--color-gold-500);
+
+  /* Text (text-*) */
+  --color-fg: var(--color-cream-200);
+  --color-fg-secondary: var(--color-stone-400);
+  --color-fg-muted: var(--color-stone-500);
+  --color-fg-inverse: var(--color-ink-950);
+  --color-fg-accent: var(--color-signal-300);
+  --color-on-accent: var(--color-ink-950);
+  --color-fg-gold: var(--color-gold-400);
+  --color-fg-positive: var(--color-status-positive);
+  --color-fg-negative: var(--color-status-negative);
+
+  /* Borders (border-*, ring-*) */
+  --color-line: var(--color-ink-700);
+  --color-line-strong: var(--color-stone-600);
+  --color-focus: var(--color-signal-500);
+  --color-line-negative: var(--color-status-negative);
+
+  /* Actions */
+  --color-action-primary: var(--color-cream-200);
+  --color-action-primary-hover: var(--color-cream-300);
+  --color-action-secondary: var(--color-ink-800);
+  --color-action-accent: var(--color-signal-500);
+  --color-action-accent-hover: var(--color-signal-300);
+  --color-action-disabled: var(--color-ink-700);
+}

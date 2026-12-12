@@ -1,0 +1,322 @@
+{
+  "project": "natashh-hero-video",
+  "version": 1,
+  "status": "awaiting-approval",
+  "generated_by": "Maher (Hermes profile), Kling 3.0 Omni via native Higgsfield MCP",
+  "date": "2026-12-12",
+  "brief_summary": "Silent <30s hyper-real motion-graphics product-demo hero for the Natashh marketing landing page, showing the full flow with all six personas and a visible human-approval moment.",
+  "runtime_total_s": 27,
+  "aspect_ratio": "1:1",
+  "resolution_note": "Kling 3.0 Omni has no explicit resolution param — quality is std/pro/4k. std for the test and first pass; pro only if std looks soft at the ~564px hero-card size.",
+  "model": {
+    "id": "kling_o3_image_reference",
+    "name": "Kling 3.0 Omni",
+    "why": "the only Kling variant that accepts up to 7 image references (our six persona portraits). Base Kling v3.0 (kling3_0) accepts only start/end frames, no reference images — so it cannot hold persona identity.",
+    "durations_s": "3-15, whole seconds",
+    "modes": [
+      "std",
+      "pro",
+      "4k"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "sound": "off on every render",
+    "ref_limit": "up to 7 image references (we use 6)"
+  },
+  "cost": {
+    "currency": "higgsfield_credits",
+    "balance_now": 2754.66,
+    "plan": "creator",
+    "hackathon_cap": 700,
+    "verified_unit_costs": {
+      "std_3s_silent": 3,
+      "std_5s_silent": 5,
+      "pro_5s_silent": 7.5,
+      "pro_multiplier_vs_std": 1.5
+    },
+    "test_render": {
+      "shot": 9,
+      "model": "kling_o3_image_reference",
+      "mode": "std",
+      "duration_s": 5,
+      "sound": "off",
+      "ratio": "1:1",
+      "credits": 5,
+      "note": "hardest shot tested first, per policy (std, 5s, sound off)"
+    },
+    "std_full_pass": {
+      "renders": 9,
+      "credits_per": 3,
+      "total": 27
+    },
+    "pro_full_pass": {
+      "renders": 9,
+      "credits_per": 4.5,
+      "total": 40.5
+    },
+    "worst_case_test_plus_pro": 45.5,
+    "ref_surcharge_note": "unit costs were confirmed via estimate_video_cost with NO reference pack. If image references carry a per-image surcharge I will re-quote live at upload time, before the first paid render."
+  },
+  "references": {
+    "Image1": {
+      "name": "Nora",
+      "role": "strategy lead",
+      "file": "personas/nora-cutout.png",
+      "fallback": "personas/nora.png"
+    },
+    "Image2": {
+      "name": "Maher",
+      "role": "AI film director",
+      "file": "personas/maher-cutout.png",
+      "fallback": "personas/maher.png"
+    },
+    "Image3": {
+      "name": "Sara",
+      "role": "content & copy",
+      "file": "personas/sara-cutout.png",
+      "fallback": "personas/sara.png"
+    },
+    "Image4": {
+      "name": "Adam",
+      "role": "performance",
+      "file": "personas/adam-cutout.png",
+      "fallback": "personas/adam.png"
+    },
+    "Image5": {
+      "name": "Ronnie",
+      "role": "SEO & local",
+      "file": "personas/ronnie-cutout.png",
+      "fallback": "personas/ronnie.png"
+    },
+    "Image6": {
+      "name": "Aladdin",
+      "role": "websites & views",
+      "file": "personas/aladdin-cutout.png",
+      "fallback": "personas/aladdin.png"
+    }
+  },
+  "style_line": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark.",
+  "global_negative": [
+    "no readable text, letters, numbers, logos or brand marks anywhere",
+    "no on-screen captions or subtitles",
+    "no watermark",
+    "no sound (silent render)",
+    "no extra fingers, no fused or warped hands — keep hands slow and single-action",
+    "no morphing faces, no identity drift between shots",
+    "no flicker, no strobing, steady exposure",
+    "no real human likeness — the only human presence is one disembodied hand in shot 8",
+    "no crowds — backgrounds stay dark and empty",
+    "no baked UI text — panels are abstract bars, dots and lines only",
+    "one camera move per shot only",
+    "single continuous shot, no cuts invented inside the clip",
+    "glass UI must not shimmer or crawl — smooth motion only"
+  ],
+  "shots": [
+    {
+      "shot_no": 1,
+      "beat": "Scanning social videos",
+      "persona": "Nora (Image1)",
+      "duration_s": 3,
+      "shot_size": "Wide establishing",
+      "angle": "High, crane down",
+      "lens_mm": 24,
+      "camera_move": "Slow crane down and forward",
+      "light": "Cream key screen-left, gold rim behind-top-right, violet only on the swept band",
+      "blocking": "Nora stands at a glowing console in the foreground, one hand raised; video cards drift behind her in depth.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Wide establishing shot, high crane descending slowly. A vast dark glass studio; hundreds of small vertical video cards drift in the air like a slow galaxy. Nora (Image1), a friendly stylised 3D character, stands at a glowing console in the foreground, one hand raised. A thin band of warm gold light sweeps across the field and each card it touches gains a soft cream outline. Camera: slow crane down and forward from a high wide angle toward Nora. Single continuous shot.",
+      "continuity_in": "cold open — establishes the world, palette and Nora's identity",
+      "continuity_out": "Nora at console, cream-outlined cards in flight (carries into shot 2)",
+      "overlay_note": "lower-third label 'Scanning' — leave bottom third of frame clear",
+      "estimated_credits": 3,
+      "qc_priority": 4
+    },
+    {
+      "shot_no": 2,
+      "beat": "Compiling the videos",
+      "persona": "Ronnie (Image5)",
+      "duration_s": 3,
+      "shot_size": "Medium",
+      "angle": "Low, 15-degree tilt",
+      "lens_mm": 35,
+      "camera_move": "Smooth lateral truck right",
+      "light": "Cream key screen-left, gold rim top-right, violet pins on the grid",
+      "blocking": "Ronnie stands at the grid's edge screen-right, lifts one hand, and the rows lock as he gestures.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Low angled medium shot, smooth lateral truck to the right. The outlined video cards fly together and sort themselves into neat glowing rows, a living grid. Ronnie (Image5), a stylised 3D character, stands at the grid's edge and lifts one hand; small violet location pins snap onto the rows and the grid locks into place. Camera: smooth lateral truck right with a gentle 15-degree tilt. Single continuous shot.",
+      "continuity_in": "the cream-outlined cards from shot 1 fly in and sort",
+      "continuity_out": "locked glowing grid with violet pins (carries into shot 3)",
+      "overlay_note": "lower-third label 'Compiling'",
+      "estimated_credits": 3,
+      "qc_priority": 5
+    },
+    {
+      "shot_no": 3,
+      "beat": "Analysis",
+      "persona": "Maher (Image2)",
+      "duration_s": 3,
+      "shot_size": "Extreme macro",
+      "angle": "Straight-on, slight push",
+      "lens_mm": 100,
+      "camera_move": "Slow push-in with rack focus",
+      "light": "Gold rim on the active card, cards behind dim to dark",
+      "blocking": "No character in frame — pure macro on one card; Maher is implied off-screen (his analysis).",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Extreme macro, shallow depth of field, slow push-in. One video card fills the frame; a filmstrip of tiny abstract frames unfolds out of it, thin gold bars of light rise beside it, and its rim turns warm gold while the cards behind dim into darkness. Camera: slow push-in with a small rack focus from the card edge to the rising gold bars. Single continuous shot.",
+      "continuity_in": "the grid from shot 2; one card pulls forward into frame",
+      "continuity_out": "one gold-rimmed card with rising bars (carries into shot 4)",
+      "overlay_note": "lower-third label 'Analysis'",
+      "estimated_credits": 3,
+      "qc_priority": 6
+    },
+    {
+      "shot_no": 4,
+      "beat": "Which videos performed well",
+      "persona": "Adam (Image4)",
+      "duration_s": 3,
+      "shot_size": "Wide",
+      "angle": "High three-quarter, orbit",
+      "lens_mm": 50,
+      "camera_move": "Pull back while orbiting slowly",
+      "light": "Gold-lit row of winning cards, rest of grid fades to dark",
+      "blocking": "Adam stands beside the lifted row of cards, gesturing at a floating abstract bar chart.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Pull back to a wide, slightly high angle with a slow orbit. The four brightest cards lift out of the grid and line up in a gold-lit row in the centre. Adam (Image4), a stylised 3D character, stands beside them, gesturing at a floating abstract bar chart of gold bars, no text. The remaining cards fade into the dark. Camera: pull back while orbiting slowly. Single continuous shot.",
+      "continuity_in": "the gold-rimmed card from shot 3 is the first of the four winners",
+      "continuity_out": "four gold cards in a row, Adam beside them (carries into shot 5)",
+      "overlay_note": "lower-third label 'Winners' — ranking order is an edit overlay, not baked",
+      "estimated_credits": 3,
+      "qc_priority": 3
+    },
+    {
+      "shot_no": 5,
+      "beat": "Copywriting",
+      "persona": "Sara (Image3)",
+      "duration_s": 3,
+      "shot_size": "Macro / medium",
+      "angle": "Low three-quarter, dolly along",
+      "lens_mm": 85,
+      "camera_move": "Slow macro dolly, then slight pull back",
+      "light": "Cream key on the document, first text block highlighted warm gold",
+      "blocking": "Sara types on a floating glass keyboard, screen-right; the document writes itself line by line.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Macro dolly along a glass surface, shallow depth of field. Sara (Image3), a stylised 3D character, types on a floating glass keyboard; a document of abstract text blocks writes itself line by line, the first block highlighted warm gold as the hook. Camera: slow macro dolly along the lines, then a slight pull back to reveal Sara. Single continuous shot.",
+      "continuity_in": "gold accent from shot 4 carries onto the highlighted hook block",
+      "continuity_out": "Sara typing, gold hook block (carries into shot 6)",
+      "overlay_note": "lower-third label 'Copywriting'; abstract blocks are placeholders for real copy",
+      "estimated_credits": 3,
+      "qc_priority": 2
+    },
+    {
+      "shot_no": 6,
+      "beat": "Storyboarding",
+      "persona": "Maher (Image2)",
+      "duration_s": 3,
+      "shot_size": "Overhead wide",
+      "angle": "Top-down, orbit",
+      "lens_mm": 35,
+      "camera_move": "Slow overhead orbit",
+      "light": "Soft top cream, gold edge light; gold travels frame to frame",
+      "blocking": "Maher stands at the top of the glass table, arranging six storyboard frames into a row.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. High overhead angle, slow orbit. Maher (Image2), a stylised 3D character, arranges six storyboard frames in a row on a glass table; each frame holds a soft abstract scene of a plated dish, a hand, a table. Warm gold light travels from frame to frame as they lock into place. Camera: slow overhead orbit. Single continuous shot.",
+      "continuity_in": "gold accent carries from shot 5; Maher's identity from shot 3",
+      "continuity_out": "six locked storyboard frames (carries into shot 7)",
+      "overlay_note": "lower-third label 'Storyboard'",
+      "estimated_credits": 3,
+      "qc_priority": 5
+    },
+    {
+      "shot_no": 7,
+      "beat": "Prompt generation + editing",
+      "persona": "Maher (Image2)",
+      "duration_s": 3,
+      "shot_size": "Angled macro",
+      "angle": "Low angled, rack focus",
+      "lens_mm": 100,
+      "camera_move": "Rack focus across three planes",
+      "light": "Violet on the cursor and edited line, gold on the sending beam",
+      "blocking": "Maher stands beside the panel, one hand directing the cursor; the beam leaves screen-right.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Angled macro with a rack focus. A glass prompt panel made of abstract lines; a cursor edits one line, the line rewrites itself and glows violet. Maher (Image2) stands beside the panel, one hand directing the cursor. Camera: starts on the cursor, racks focus to the panel behind, then to a beam of light leaving the panel. Single continuous shot.",
+      "continuity_in": "the six storyboard frames from shot 6 sit above the prompt panel",
+      "continuity_out": "violet cursor line + leaving beam (carries into shot 8)",
+      "overlay_note": "label 'Prompt'; the rewritten line is abstract — real prompt text goes in the edit",
+      "estimated_credits": 3,
+      "qc_priority": 2
+    },
+    {
+      "shot_no": 8,
+      "beat": "Video generation + human approval",
+      "persona": "Maher (Image2) + human hand",
+      "duration_s": 3,
+      "shot_size": "Medium close-up",
+      "angle": "Eye level, push-in",
+      "lens_mm": 50,
+      "camera_move": "Slow push-in",
+      "light": "Violet beam into the cube, gold ring around the approval button",
+      "blocking": "Render cube centre; Maher watches screen-left; a human hand enters from screen-right and presses the button.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Medium close-up, slow push-in. The violet beam fires into a glowing glass render cube; vertical video frames assemble inside into a short clip of a café dish being plated. A human hand enters frame and presses a glowing gold approval button; a gold ring completes around the button. Maher (Image2) watches from the side. Camera: slow push-in. Single continuous shot.",
+      "continuity_in": "the leaving beam from shot 7 becomes the firing beam here",
+      "continuity_out": "gold ring on the approval button (the human-supervision promise, carries into shot 9)",
+      "overlay_note": "label 'You approve'; the approval ring is THE product promise — keep it clean",
+      "estimated_credits": 3,
+      "qc_priority": 1
+    },
+    {
+      "shot_no": 9,
+      "beat": "Posting + views ticker (all six personas)",
+      "persona": "Nora, Maher, Sara, Adam, Ronnie, Aladdin",
+      "duration_s": 3,
+      "shot_size": "Full wide",
+      "angle": "High, pull up and back",
+      "lens_mm": 24,
+      "camera_move": "Pull up and back to widest framing",
+      "light": "Cream key, gold rim, blank glass display left empty for the ticker overlay",
+      "blocking": "All six characters in two tight rows of three; Aladdin gestures toward the empty display.",
+      "sound": "silent",
+      "prompt": "Square 1:1 frame, subject centred. Hyper-real modern motion-graphics product demo, premium studio look. Dark charcoal glass environment, warm gold rim light, soft cream key light, violet accents only on active elements. Glossy glass UI panels floating in 3D space, no readable text, only abstract bars, dots and lines. Shallow depth of field, crisp reflections, smooth precise camera moves, film grain, no watermark. Pull back to a full wide shot. The finished video leaves the cube and lands on three small platform tiles; above them a large empty glass display glows, left blank on purpose. All six characters — Nora (Image1), Maher (Image2), Sara (Image3), Adam (Image4), Ronnie (Image5), Aladdin (Image6) — stand together in two tight rows of three. Aladdin gestures toward the empty display. Camera: smooth pull up and back to the widest framing. Single continuous shot.",
+      "continuity_in": "the approved video from shot 8; all six reference identities converge",
+      "continuity_out": "six characters + empty glass display (ticker composited here in the edit)",
+      "overlay_note": "the empty glass display is the ticker well — composite the real counter in the edit, never baked",
+      "estimated_credits": 3,
+      "qc_priority": 0
+    }
+  ],
+  "continuity_plan": {
+    "model_constraint": "kling_o3_image_reference takes image references but NOT start/end-frame control, so frame-exact chaining is unavailable on the model that holds persona identity. Continuity is therefore carried by identity, not by frame locks.",
+    "carriers": [
+      "the same 6 portrait references in every shot (Image1..Image6)",
+      "the verbatim style line repeated at the head of every prompt",
+      "fixed palette (charcoal/ink glass, gold rim, cream key, violet signal) and fixed key-light direction (cream screen-left, gold behind-top-right)",
+      "same character design/wardrobe as each reference portrait in every shot",
+      "edit-side match cuts (light-flash or 0.3-0.5s overlap) between clips"
+    ],
+    "chain_map": [
+      "shot 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9"
+    ],
+    "alternative": "if frame-exact continuity is required, use kling_o3_flf (Omni Frames) start/end images — but that model has NO image-reference role, so it contradicts the brief's persona-portrait requirement. Not recommended."
+  },
+  "qc_first": [
+    "Shot 9 (all six personas) — test this first: group-shot mush, identity drift, six distinct characters in one square frame.",
+    "Shot 8 (human hand + approval button) — hand morphing and button-press precision.",
+    "Shots 5 & 7 (Sara typing, cursor editing) — hands + text-squiggle risk on glass panels.",
+    "Identity drift across shots 1->9 — does Nora stay Nora, Maher stay Maher.",
+    "Glass UI shimmer / flicker on every macro shot.",
+    "Lighting/colour grade match across the 9 clips."
+  ],
+  "edit_overlays": {
+    "views_ticker": "composite a real counter over the blank glass display in shot 9 — Kling cannot render counting digits; if live data, use real analytics, never present a scripted counter as live.",
+    "on_screen_text": "platform names, persona names, headline, beat labels — all in the edit, clear of the bottom caption zone.",
+    "product_ui": "if real Natashh screens are needed, composite the Figma frames; Kling will not reproduce them.",
+    "sound": "silent; no music bed in this job."
+  },
+  "deliberate_merges": [
+    "prompt generation + prompt editing -> one shot (7): same panel, cursor edits then fires — one action arc.",
+    "posting + views ticker -> one shot (9): the ticker is an edit composite; the shot only needs the video landing plus the blank display."
+  ]
+}
