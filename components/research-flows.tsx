@@ -487,19 +487,36 @@ export function RunFlow({
           {variant === "oriane-unreachable" && (
             <Banner title="We could not reach Oriane">
               <p>
-                Your agents are using saved results from a past run. You can try
-                Oriane again.
+                Saved results from a past run are available. Continue with them
+                to resume the replay, or try the saved search again.
               </p>
-              <Button
-                onClick={() => {
-                  setNotice(
-                    "Replaying the saved search only. Completed work is kept; no live Oriane request is made.",
-                  );
-                  resume();
-                }}
-              >
-                Try Oriane again
-              </Button>
+              <div className="actions">
+                <Button
+                  onClick={() => {
+                    setRun((s) => ({
+                      ...s,
+                      step,
+                      running: true,
+                      savedResults: true,
+                    }));
+                    setVariant("working");
+                    setPlaying(true);
+                  }}
+                >
+                  Use saved results
+                </Button>
+                <Button
+                  tone="secondary"
+                  onClick={() => {
+                    setNotice(
+                      "Replaying the saved search only. Completed work is kept; no live Oriane request is made.",
+                    );
+                    resume();
+                  }}
+                >
+                  Try Oriane again
+                </Button>
+              </div>
             </Banner>
           )}
           {variant === "agent-failed" && (
